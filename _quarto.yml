@@ -11,8 +11,15 @@ project:
     - course-precis.qmd
     - data-projects.qmd
     - resources.qmd
-    # content/ and slides/ pages will be added to the render list as they are built
+    - guides/reading-academic-books.qmd
+    - slides/day01-introduction.qmd
+    - slides/day05-koyama-rubin.qmd
+    - slides/day08-trade-and-intervention.qmd
+    - slides/day15-cramer-economics.qmd
+    # further content/ and slides/ pages are added here as they are built
     # teaching-notes/ and _archive/ are intentionally never rendered
+  resources:
+    - handouts/*.pdf
 
 website:
   title: "INTL-I 522: Global Development"
@@ -31,6 +38,10 @@ website:
         href: schedule.qmd
       - text: "Assignments"
         href: assignments.qmd
+      - text: "Guides"
+        menu:
+          - text: "How to Read Academic Books and Articles"
+            href: guides/reading-academic-books.qmd
       - text: "Resources"
         href: resources.qmd
     tools:

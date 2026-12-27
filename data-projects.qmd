@@ -48,23 +48,34 @@ A **data brief of 3–4 pages** (single-spaced, figures included in the page cou
 Assigned week of Nov 16 · [Due Fri Nov 20, COB; on Canvas]{.due-date} · presented at the Nov 30 debrief · 7.5%
 :::
 
-Banerjee and Duflo's *Poor Economics* emphasizes a different level of analysis: instead of asking how poor countries behave, they ask how poor households behave. This project has you explore this microlevel of analysis with real household data — and then confront what you find with the macroeconomic picture you built in Project 1.
+Banerjee and Duflo's *Poor Economics* emphasizes a different level of analysis: instead of analyzing development as a country-level attribute, they are concerned with household development outcomes. This project has you explore that micro level with real household-survey data, and then compare what you find with the macro picture you built in Project 1.
+
+As many authors we've read this semester have noted, national-level averages often obscure important variation within countries — within income deciles but also across subnational units and/or demographic groups. In this project you will explore within-country variation in development outcomes so that you can develop a more grounded understanding of how much country averages hide.
 
 ### The task
 
-1. **Choose one country** — ideally, one of your three focus countries from Project 1, so the macro–micro comparison is direct. (If you switch countries, say why in the brief.)
-2. **Build a portrait of poor households' economic lives** in that country, covering **three of these five domains**, with at least six indicators total:
-   - *Earning:* income sources, informality, agricultural vs. non-farm work
-   - *Spending:* budget shares, food vs. non-food, spending that surprises you
-   - *Financial lives:* saving, borrowing, account ownership (Global Findex is built for this)
-   - *Risk:* health shocks, insurance coverage, coping strategies
-   - *Investing in the future:* education and health spending, school enrollment and attainment
-3. **Use household-level sources.** DHS STATcompiler, Global Findex, LSMS tables, IPUMS tabulations, or a J-PAL evaluation's published data — the [resources page](resources.qmd) links each. These tools give you tabulated indicators; you do not need to analyze or manipulate raw survey microdata (though you may).
-4. **Confront the two levels.** Where does the household view confirm what Banerjee and Duflo report, and where does your country diverge from their composite picture of "the poor"? Most importantly: **what does the micro view reveal that your Project 1 aggregates concealed** — and is there anything the aggregates showed that the household data cannot?
+1. **Choose one country.** Ideally, use one of your three focus countries from Project 1 so the macro–micro comparison is direct. Before you commit, check the coverage table in the [quick-start guide](#dp2-guide) below (the quick-start guide was developed with AI assistance, so you should double-check for accuracy). If your first-choice country has no recent Demographic and Health Survey data, it is probably best to switch to a country in the same region that does.
+
+2. **Use two required household-survey sources.** Both data sources below publish ready-made tables broken out by a household's place in the country-wide distribution, so you do not need to clean raw microdata. If you find yourself spending time on data cleaning, please STOP. That means something has gone wrong. Come see me instead.
+   - **DHS** (Demographic and Health Surveys), via STATcompiler or the direct-download link in the [quick-start guide](#dp2-guide) below. Results are broken out by **wealth quintile** (poorest 20% to richest 20% of households, ranked by an index of assets), **urban/rural residence**, and **region**.
+   - **Global Findex 2025** (survey fielded in 2024). Results are broken out by **income group** (the poorest 40% and the richest 60% of households within the country), urban/rural residence, and sex.
+
+3. **Build a portrait of poor households' economic lives** that covers **three of the five domains listed below**, using at least six indicators in total (so, two indicators per domain). For every indicator, show the poorest group alongside the richest group and the national average.
+   - *Earning a living:* agricultural vs. non-farm work, wage income, payment in cash or in kind, income from crop sales
+   - *Financial lives:* accounts and mobile money, saving (formal and informal), borrowing (from family, savings groups, shops, lenders)
+   - *Resilience to adversity:* coming up with emergency money, where it comes from, how long a household could last without its main income, health insurance, difficulty paying for medical care, exposure to natural disasters
+   - *Investing in the future:* school attendance at primary and secondary age, child stunting, worry about school fees, saving for old age
+   - *Living conditions:* electricity, water, sanitation, land and housing ownership, compared across urban/rural or regions (see the warning about wealth quintiles in the guide)
+
+4. **Check your measures against each other.** Your two sources define "the poor" differently: DHS ranks households by the assets they own, while Findex ranks them by the income respondents report. Find at least **one place where the two sources ostensibly measure the same concept** (account ownership and mobile money are the easiest) and explain any disagreement between them. Is it the definition of the poor, who was asked (all adults, or only women aged 15–49), the denominator, the survey year, or the wording of the question? Where DHS reports a confidence interval, use it.
+
+5. **Compare the two levels.** Where does your country's household picture confirm what Banerjee and Duflo report, and where does it diverge from their composite picture of "the poor"? Most importantly: **what does the micro view show that your Project 1 aggregates concealed?** And is there anything the aggregates showed that the household data cannot?
 
 ### The deliverable
 
-Same format as Project 1: a **3–4 page data brief** with a data appendix, submitted as a PDF on Canvas by **Friday, Nov 20 at COB**, and a roughly **five-minute presentation** at the Nov 30 debrief.
+Same format as Project 1: a **3–4 page data brief** (single-spaced, figures included) and a data appendix, submitted as a PDF on Canvas by **Friday, Nov 20 at COB**, plus a roughly **five-minute presentation** at the Nov 30 debrief.
+
+For each series, the data appendix lists: the indicator name exactly as the source labels it, source, survey year, **how the poor group is defined** (wealth quintile, income group, or residence), **who is in the denominator** (for example, "women 15–49 who own a mobile phone"), and the confidence interval if one is reported.
 
 ---
 
@@ -78,3 +89,81 @@ Same format as Project 1: a **3–4 page data brief** with a data appendix, subm
 | Connection & communication | 20% | Explicit engagement with course arguments (Sen for Project 1; Banerjee & Duflo for Project 2); clear, precise prose within the page limit |
 
 The most common way to lose points on assignments like these is to submit a data dump — many charts, little argument. The second most common way is false precision: treating a poverty rate as exact when the underlying survey has a confidence interval and a five-year gap between rounds. Noticing imprecision is not a weakness of your brief; it is an important skill to develop.
+
+---
+
+## Data Project 2 quick-start guide {#dp2-guide}
+
+This quick-start guide was developed using AI. Claude was used to test access to all datasets. None required an account or registration as of November 6, 2026.
+
+### Step 0: Check your country's coverage (5 minutes)
+
+The table lists every country whose most recent standard DHS was fielded in 2015 or later, with the year of that survey. A ✓ means the survey publishes the domain broken out by wealth quintile. Findex 2025 covers most low- and middle-income countries, including nearly every country below and most of Latin America and the Middle East, so check it on the download page.
+
+| Region | Country (latest DHS) | Financial (bank / mobile money) | Health insurance | Work in agriculture | School attendance | Stunting |
+|------------|----------------------------------------|:------:|:------:|:------:|:------:|:------:|
+| Sub-Saharan Africa | Angola 2023 | ✓ | | ✓ | ✓ | ✓ |
+| | Benin 2017; Burkina Faso 2021; Burundi 2016; Cameroon 2018; DR Congo 2023; Côte d'Ivoire 2021; Ethiopia 2024; Gabon 2019; Gambia 2019; Ghana 2022; Guinea 2018; Lesotho 2023; Liberia 2019; Madagascar 2021; Malawi 2024; Mali 2023; Mauritania 2020; Mozambique 2022; Nigeria 2024; Senegal 2023; Sierra Leone 2019; Tanzania 2022; Uganda 2016; Zambia 2024; Zimbabwe 2015 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| | Kenya: use **2022** (the 2025 survey's tables are only partly released) | ✓ | | ✓ | ✓ | ✓ |
+| | Rwanda 2025 | ✓ | ✓ | | ✓ | ✓ |
+| | South Africa 2016 | ✓ | | ✓ | ✓ | ✓ |
+| South Asia | Bangladesh 2022; India 2020 (NFHS-5); Nepal 2022; Pakistan 2017; Maldives 2016 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| | Afghanistan 2015 | | ✓ | ✓ | ✓ | |
+| Southeast Asia & Pacific | Cambodia 2021 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| | Indonesia 2017; Papua New Guinea 2017 | ✓ | ✓ | ✓ | ✓ | |
+| | Philippines 2022 | ✓ | | ✓ | ✓ | |
+| | Timor-Leste 2016 | ✓ | | ✓ | ✓ | ✓ |
+| | Myanmar 2016 | | ✓ | ✓ | ✓ | ✓ |
+| Latin America & Caribbean | Haiti 2016 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| | Guatemala 2015 | | ✓ | ✓ | ✓ | ✓ |
+| | Colombia 2015 | | | ✓ | ✓ | |
+| MENA & Europe | Jordan 2023 | ✓ | | ✓ | ✓ | ✓ |
+| | Albania 2017; Armenia 2016 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Central Asia | Tajikistan 2023 | ✓ | | ✓ | ✓ | ✓ |
+
+**If your Project 1 country is not listed** (for example Mexico, Brazil, Egypt, Morocco, Vietnam, or Kazakhstan), you have two options: switch to a listed country in the same region, or build your portrait mainly from Findex (financial lives plus resilience to adversity) and use DHS for a neighboring country as a point of comparison. Either way, explain your choice in the brief.
+
+### Step 1: DHS tables
+
+**Route 1: STATcompiler (point and click).** Go to [statcompiler.com](https://www.statcompiler.com) and choose your country, then your indicators. Add **wealth quintile** and **residence** as background characteristics, and export to Excel.
+
+**Route 2: one-click download (most reliable).** Paste this address into your browser, replacing `TZ` with your country's two-letter DHS code and `2022` with your survey year. The browser will display a CSV, which you save with File → Save. DHS codes do not always match ISO codes: India is `IA`, Nepal is `NP`, Bangladesh is `BD`, and Cambodia is `KH`. The full list is at [api.dhsprogram.com/rest/dhs/countries](https://api.dhsprogram.com/rest/dhs/countries).
+
+```
+https://api.dhsprogram.com/rest/dhs/data?countryIds=TZ&surveyYear=2022&breakdown=all&perpage=5000&f=csv&indicatorIds=EM_OCCP_W_AGR,EM_OCCP_M_AGR,EM_WERN_W_WIF,CO_MOBB_W_BNK,CO_MOBB_M_BNK,CO_MOBB_W_MBF,CO_MOBB_M_MBF,AH_HINS_W_ANY,AH_HINS_M_ANY,RH_PAHC_W_MON,ED_NARP_B_BTH,ED_NARS_B_BTH,CN_NUTS_C_HA2,WE_OWNA_W_LNO,HC_ELEC_H_ELC,ED_LITR_W_LIT
+```
+
+This link pulls 16 indicators: work in agriculture (women, men); women's control over their own earnings; bank account and mobile-money use (women, men); any health insurance (women, men); "getting money for treatment" as a barrier to health care; net primary and secondary school attendance; child stunting; women who own no land; household electricity; and women's literacy. Each indicator comes with every breakdown the survey publishes. Filter the `CharacteristicCategory` column to `Wealth quintile`, `Residence`, or `Total`. Read the `Value`, `CILow`, and `CIHigh` columns, and use `DenominatorWeighted` to see how many people a number rests on.
+
+**Two things to watch in DHS.**
+
+- *Denominators.* Many DHS indicators cover a subgroup: women aged 15–49, *employed* women, or women *who own a mobile phone*. Read the indicator definition before you compare it with anything else.
+- *Circularity.* The DHS wealth quintiles are built from the assets a household owns, including electricity, water source, and toilet type. "Households with electricity by wealth quintile" is therefore partly true by construction. For living conditions, compare urban with rural or one region with another.
+
+### Step 2: Global Findex 2025
+
+- **Excel or CSV:** On the Global Findex [download page](https://www.worldbank.org/en/publication/globalfindex/download-data), take the country-level file (*GlobalFindexDatabase2025.xlsx*). It reports each indicator for all adults and separately for the poorest 40% and richest 60%, rural and urban adults, and women and men. The glossary file on the same page explains each indicator code.
+- **Browse online:** The same data are in the World Bank's [Data360 Findex dataset](https://data360.worldbank.org/en/dataset/WB_FINDEX) and in [DataBank](https://databank.worldbank.org/source/global-financial-inclusion).
+
+Good indicators for this project include: account ownership (financial institution vs. mobile money); saved any money; saved using a savings club; borrowed from family or friends; purchased food on credit; borrowed for health purposes; coming up with emergency funds in 30 days (and its main source: family, work, sale of assets); how long the household could cover expenses after losing its main income; experienced a natural disaster; most worrying financial issue (medical costs, school fees); received wages; and received payments for agricultural products.
+
+**Watch:** Some Findex indicators are shares of *all adults* and others are shares of *account owners only*. If a "total" falls outside the range of its own subgroups, the denominators differ.
+
+### Optional third source
+
+- **FAO Rural Livelihoods (RuLIS), on FAOSTAT** ([fao.org/faostat/en/#data/RLIS](https://www.fao.org/faostat/en/#data/RLIS)). These are harmonized indicators from about 50 countries' household income surveys, many of them World Bank LSMS. This is the best free source for **where household income comes from**: the share of income from farming, agricultural wages, non-farm work, and transfers, and the share of crops eaten rather than sold. Results are broken out by rural/urban and by male- vs. female-headed household, not by quintile. On the FAOSTAT page, select a survey, indicators, and a qualifier; **under "Source," click Select All**, or the query returns nothing. Coverage varies by survey: some survey years publish only the urban or only the rural figures.
+
+### What a finished comparison looks like (Tanzania, DHS 2022 and Findex 2024)
+
+| Indicator | Poorest | Richest | National |
+|------------------------------------------------|--------:|--------:|--------:|
+| Net secondary school attendance (DHS, quintiles) | 11.6% | 52.7% | 36.6% |
+| Children stunted (DHS) | 38.6% | 14.6% | 30.0% |
+| Women: "getting money for treatment" a barrier to care (DHS) | 51.5% | 22.9% | 36.2% |
+| Women with a bank account (DHS) | 0.2% | 21.4% | 7.1% |
+| Women using a phone for financial transactions, among phone owners (DHS) | 44.7% | 84.1% | 71.0% |
+| Adults with a mobile money account (Findex, poorest 40% vs. richest 60%) | 43.7% | 58.9% | 52.9% |
+| Emergency funds in 30 days not difficult or only somewhat difficult (Findex) | 39.7% | 61.9% | 53.0% |
+| Borrowed any money in the past year (Findex) | 58.1% | 56.3% | 57.0% |
+
+Look at the two mobile-money rows. DHS seems to show far more mobile-money use than Findex, and a much steeper gap between rich and poor. Neither source is simply wrong. DHS compares the poorest *20%* with the richest *20%* and counts only women who own a phone. Findex compares the poorest *40%* with the richest *60%* and counts all adults. And notice that borrowing barely varies with income at all, which is a very Banerjee-and-Duflo finding.

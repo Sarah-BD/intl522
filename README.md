@@ -26,6 +26,7 @@ Built 2026-08-07 from the 503/103 course-site template (see `COURSE-BUILD-HANDOF
 | Folder | Contents |
 |--------|----------|
 | `content/` | (Phase 2) Per-session landing pages, `dayXX.qmd` |
+| `handouts/` | Student-facing PDF handouts linked from the schedule and final-project page (published) |
 | `slides/` | (Phase 2) Any decks — e.g., adapted 203 lectures. Create `SLIDE-CONVENTIONS.md` before the first deck |
 | `teaching-notes/` | Instructor prep notes — never rendered, never pushed |
 | `_archive/` | Superseded drafts and planning logs — never rendered, never pushed |
@@ -44,7 +45,7 @@ Or the Build pane in RStudio. Output lands in `_site/`. Publishing (once a repo 
 - [x] Cedar Hall room number — C107 (added 2026-08-07)
 - [x] Office hours — M/W 2–3:30 PM, GISB 1013 + by appointment (added 2026-08-07)
 - [x] McVety chapter cite confirmed — ch. 2 of Macekura & Manela, *The Development Century* (2018), pp. 21–39 (added 2026-08-07)
-- [x] Week-15 AI readings selected — Jones w34779 + Acemoglu w32487 (Nov 30); Korinek & Stiglitz w28453 + Otis et al. 2025 (Dec 2). Post PDFs to Canvas
+- [x] Week-15 AI readings selected — Jones w34779 + Acemoglu w32487 (Dec 2); Korinek & Stiglitz w28453 + Otis et al. 2025 (Dec 7). Post PDFs to Canvas
 - [ ] Data-project briefs: format/length guidance to post on Canvas (site pages point there)
 - [ ] Full render check + publish to GitHub Pages as repo `intl522` — **follow `PUBLISH.md`** (pre-flight checklist, gitignore verification, `quarto publish gh-pages`)
 - [ ] Role rotation schedule + DP1 region sign-up sheet (need roster; post to Canvas)

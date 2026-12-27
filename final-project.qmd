@@ -31,7 +31,7 @@ The project is scaffolded so that you cannot procrastinate until the end of term
 
 | Milestone | Date | Weight | What to submit |
 |-----------|------|--------|----------------|
-| Topic memo | Fri Oct 9, COB | 2.5% | One page: your question, why it matters, which genre you have chosen and why, and five starter sources. Submit as a PDF on Canvas. |
+| Topic memo | Mon Oct 12, COB | 2.5% | One page: your question, why it matters, which genre you have chosen and why, and five starter sources. Submit as a PDF on Canvas. |
 | Prospectus + annotated bibliography | Fri Nov 6, COB | 2.5% | An outline of your argument (for the memo: the problem, the options, your emerging recommendation; for the review: the debates and how you will organize them) plus an annotated bibliography of 8–12 sources with two or three sentences on each source's argument and how you will use it. Submit as a PDF on Canvas. |
 | Full draft + conference | Mon Nov 30 | 5% | A complete draft — full prose, not an outline. Submit as a PDF on Canvas by the start of class. We will meet for an individual 20-minute conference during that week to discuss it. |
 | Presentation | Mon Dec 7 | 7.5% | A 15-minute slot: roughly 12 minutes presenting, followed by questions (with four presenters in one 75-minute session, the timing is real). Present the question, your argument, the evidence behind it, and (for memos) your recommendation. Your colleagues have spent the semester building the same toolkit you have — expect good questions. |
@@ -41,9 +41,9 @@ A note on the draft: "complete" means I can read it as the project it will becom
 
 ## Evaluation
 
-**Policy memos** are evaluated on the clarity and specificity of the recommendation, the quality of the research behind it, the extent to which costs and counterarguments are adequately addressed, and the professionalism of the writing — your addressee should be able to act on this document.
+**Policy memos** are evaluated on the clarity and specificity of the recommendation, the quality of the research behind it, the extent to which costs and counterarguments are adequately addressed, and the professionalism of the writing — your addressee should be able to act on this document. The full [{{< fa file-pdf >}} policy memo grading rubric](handouts/Policy_Memo_Grading_Rubric.pdf) describes what A through F work looks like on each component, and the [{{< fa file-pdf >}} model memos handout](handouts/Model_Policy_Memos_with_Sources.pdf) points you to four well-sourced examples.
 
-**Literature reviews** are evaluated on coverage of the relevant scholarship, the quality of the synthesis (debates and adjudication, not summary), the sophistication of the evidence evaluation, and the usefulness of the suggested paths forward for future research.
+**Literature reviews** are evaluated on coverage of the relevant scholarship, the quality of the synthesis (debates and adjudication, not summary), the sophistication of the evidence evaluation, and the usefulness of the suggested paths forward for future research. The full [{{< fa file-pdf >}} literature review grading rubric](handouts/Literature_Review_Grading_Rubric.pdf) describes what A through F work looks like on each component.
 
 Both genres are evaluated on writing as well as content. Impeccable prose, accurate citation, and clean presentation are part of the assignment. People will pay attention to what you say when you can communicate your thoughts clearly, succinctly, and in a manner that is enjoyable to read.
 

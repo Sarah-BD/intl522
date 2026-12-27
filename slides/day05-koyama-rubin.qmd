@@ -1,0 +1,15 @@
+---
+title: "Global Development"
+subtitle: "INTL-I 522 | Day 5 — How Did the World Become Rich?"
+author: "Prof. Sarah Bauerle Danzman"
+date: "2026-09-14"
+date-format: long
+toc: false
+---
+
+::: {.info-box}
+### {{< fa file-pdf >}} Lecture slides
+Koyama & Rubin, *How the World Became Rich*, chs. 1–3. [Download the PDF](day05-koyama-rubin-lecture.pdf).
+:::
+
+<iframe src="day05-koyama-rubin-lecture.pdf" width="100%" height="800" style="border: 1px solid #ddd; border-radius: 4px;"></iframe>

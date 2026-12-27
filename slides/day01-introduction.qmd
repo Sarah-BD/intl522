@@ -1,0 +1,662 @@
+---
+title: "Global Development"
+subtitle: "INTL-I 522 | Day 1 — Introduction"
+author: "Prof. Sarah Bauerle Danzman"
+date: "2026-08-24"
+date-format: long
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    preview-links: auto
+    footer: "INTL-I 522 | Global Development"
+    transition: fade
+    width: 1600
+    height: 900
+    margin: 0.06
+    fig-align: center
+    auto-stretch: true
+    logo: iu-trident.png
+    title-slide-attributes:
+      data-background-image: iu-trident.png
+      data-background-size: 15%
+      data-background-position: 2% 2%
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Required:
+#   install.packages(c("ggplot2", "dplyr", "tidyr", "readr", "scales", "knitr"))
+#
+# Optional, each improving one figure. If either is absent the deck still
+# renders, with a simpler chart in its place:
+#   install.packages(c("treemapify", "ggrepel"))
+#
+# The two figure-building scripts in data/ need more (sf, rnaturalearth,
+# cartogram, patchwork, readxl, wbstats) but are run separately, so nothing
+# they depend on can break this render.
+
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(readr)
+library(scales)
+
+has_treemapify <- requireNamespace("treemapify", quietly = TRUE)
+has_ggrepel    <- requireNamespace("ggrepel",    quietly = TRUE)
+
+iu_crimson    <- "#990000"
+iu_gray       <- "#535054"
+iu_light_gray <- "#7E7E7E"
+iu_dark_text  <- "#2C3E50"
+
+# Sequential crimson-to-grey ramp used wherever income group is the encoding,
+# so the same four categories keep the same colours across every figure.
+group_cols <- c("High"          = "#990000",
+                "Upper-middle"  = "#C25B5B",
+                "Lower-middle"  = "#9A8E8E",
+                "Low"           = "#535054",
+                "Not classified"= "#C9C4C4")
+
+theme_522 <- function(base_size = 17) {
+  theme_minimal(base_size = base_size) +
+    theme(
+      plot.title    = element_text(color = iu_crimson, face = "bold", size = rel(1.05),
+                                   margin = margin(t = 4, b = 4)),
+      plot.subtitle = element_text(color = iu_gray, size = rel(0.82),
+                                   margin = margin(b = 10)),
+      plot.caption  = element_text(color = iu_light_gray, size = rel(0.6),
+                                   hjust = 0, margin = margin(t = 10)),
+      axis.title    = element_text(color = iu_dark_text, size = rel(0.85)),
+      axis.text     = element_text(color = iu_gray, size = rel(0.8)),
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#E5E5E5", linewidth = 0.4),
+      legend.position  = "none",
+      plot.margin = margin(t = 6, r = 12, b = 12, l = 12)
+    )
+}
+
+pov      <- read_csv("data/poverty-headcount-world.csv",    show_col_types = FALSE)
+hdi      <- read_csv("data/hdi-world-trend.csv",            show_col_types = FALSE)
+gdp_top  <- read_csv("data/gdp-top-economies.csv",          show_col_types = FALSE)
+grp      <- read_csv("data/income-group-shares.csv",        show_col_types = FALSE)
+ineq     <- read_csv("data/inequality-between-within.csv",  show_col_types = FALSE)
+```
+
+## The Central Question of the Course
+
+::: {.callout-important icon=false title="Today's Big Question"}
+**Why are some countries rich and others poor — and what, if anything, can be done about it?**
+:::
+
+<table class="plan-table">
+<thead><tr><th>Section</th><th>What we'll cover</th></tr></thead>
+<tbody>
+<tr><td class="sec">1 · Welcome</td><td>Who I am, who you are, and key course objectives</td></tr>
+<tr><td class="sec">2 · Logisitcs</td><td>Class Structures, your writing, and assessments</td></tr>
+<tr><td class="sec">3 · Types of Development</td><td>Development as an outcome, a process, and a project</td></tr>
+<tr><td class="sec">4 · Core Stylized Facts</td><td>Output, poverty, inequality, and human development</td></tr>
+<tr><td class="sec">5 · Who does development</td><td>The institutional landscape and its 2025 contraction</td></tr>
+</tbody>
+</table>
+
+# Welcome {background-color="#990000"}
+
+## Your instructor
+
+::: {.columns}
+::: {.column width="32%"}
+
+![](sarah-headshot.jpeg){fig-alt="Professor Sarah Bauerle Danzman" width="88%"}
+
+:::
+::: {.column width="68%"}
+
+**Professor Sarah Bauerle Danzman**
+
+I work on the politics of international investment and economic statecraft:
+
+- Multinational firms as political actors
+- The politics and welfare effects of investment regulation
+- National security and economic policy, especially investment screening
+- Economic statecraft and geoeconomics
+
+The core question that motivates my scholarly interests: when are corporations more powerful than states, and how does the political struggle between states and capital owners affect ordinary people.
+
+**Office hours:** M/W 2:00–3:30, GISB 1013, and by appointment
+
+:::
+:::
+
+## How about you?
+
+
+- Your name and program, and which concentration you're in
+- What you were doing before you because a graduate student
+- A place — country, region, city — that you keep coming back to in your studies/work
+- Something you want to learn or a skill you want to develop in this course this semester
+- A skill, habit, or goal you are working toward that has nothing to do with your studies
+
+
+
+## What this course is
+
+INTL-522 is a core course for the MA in International Studies and a core requirement for the Global Development, Environment, and Sustainability concentration in the MIA.
+
+We address large questions:
+
+- Why are some countries poor while others are not?
+- What theories explain the divergence, and how would we know whether one of them were right?
+- What regularities show up in the historical record of rising standards of living, and what have been the consequences?
+
+We do this to **develop** a set of competing accounts of how development (an extraordinarily complex process) happens, **evaluate** these accounts against evidence, **assemble** our own working "theory of change," and **assess** what kinds of approaches to development as a project are more or less likely to have positive outcomes. 
+
+### What this course is not
+
+- A toolkit for project management, monitoring, or evaluation
+- A regional survey
+- Primarily an interpretive critique of development
+
+## What you'll be able to do
+
+By December you should be able to:
+
+- Adjudicate among competing causal explanations for cross-national divergence, and identify what evidence would change your mind
+- Interpret development measures critically, accounting for what each one counts, what it leaves out, who built it, and for what purpose
+- Assemble, present, and defend empirical evidence about a country or a region
+- State your own account of what causes development, in writing, with the causal structure made explicit
+
+That last one is the course précis, which is your synthesized summary of the course material, with your own analytic judgment, and constructed in a way that allows you to develop an overarching narrative of your "theory of change."
+
+# How this course works {background-color="#990000"}
+
+## The weekly rhythm
+
+::: {.columns}
+::: {.column width="50%"}
+
+**Before class**
+
+- Session notes: the reading's central causal claim, the evidence behind it, and one point you are prepared to discuss and unpack at length.
+
+- Plus your rotating role: Discussion Leader, Skeptic, Connector, or Practitioner.
+
+- Bring five printed copies to class.
+
+- You should allocate about 6 hours of "homework" for this class each week (a rule of thumb - 2-3 hrs of work for every credit)
+
+:::
+::: {.column width="50%"}
+
+**In class**
+
+- A short scene-setting from me (sometimes), and then we take time to compare notes.
+
+- The places where your accounts diverge provide us a natural place to start class conversation, so write honestly about anything that confuses you and identify something in the reading that truly interests you.
+
+- You are in charge of your learning, not me.
+
+:::
+:::
+
+<table class="plan-table" style="font-size:20px; width:90%;">
+<thead><tr><th>Your role that week</th><th>What the role does</th></tr></thead>
+<tbody>
+<tr><td class="sec">Discussion Leader</td><td>Brings 3–5 questions, opens the session, and keeps it moving</td></tr>
+<tr><td class="sec">Skeptic</td><td>Finds the weakest link in the causal chain and argues it at full strength</td></tr>
+<tr><td class="sec">Connector</td><td>Places the reading against earlier weeks — agreement, conflict, or gap</td></tr>
+<tr><td class="sec">Practitioner</td><td>Asks what a government, IO, NGO, or firm should do differently if the author is right</td></tr>
+</tbody>
+</table>
+
+[Roles rotate weekly, so you hold each one for both sessions of a week and cycle through all four about every four weeks.]{style="font-size:1em; color:#535054;"}
+
+## How you're graded
+
+<table class="plan-table">
+<thead><tr><th>Component</th><th>Weight and format</th></tr></thead>
+<tbody>
+<tr><td class="sec">Final project</td><td>30% — memo or synthetic review, scaffolded across the second half</td></tr>
+<tr><td class="sec">Participation</td><td>25% — prepared contribution, every session</td></tr>
+<tr><td class="sec">Session notes &amp; roles</td><td>20% — credit/no-credit, best 18 of 21; late means no credit</td></tr>
+<tr><td class="sec">Data projects</td><td>15% — two of them, one macro and one micro</td></tr>
+<tr><td class="sec">Course précis</td><td>10% — workshopped Oct 12, final Dec 14</td></tr>
+</tbody>
+</table>
+
+Full detail is on the course site, and the schedule page is authoritative for what is due when.
+
+## This week
+
+- **Wednesday, Aug 26:** Sen, *Development as Freedom*, first half Introduction - Chapter 5). Session notes and your role, five printed copies, at the start of class.
+- **Monday, Aug 31:** Sen, second half (Chapter 6 - end). Data Project 1 is assigned, and the region sign-up sheet goes up on Canvas.
+- Get the books. Sen and Koyama & Rubin come first.
+
+# Three meanings of development {background-color="#990000"}
+
+## What do we mean when we talk about Development?
+
+::: {.columns}
+::: {.column width="33%"}
+
+### Outcome
+
+- A state of affairs at a point in time: income, health, schooling, what people are actually able to do.
+
+- This is measurable and comparable across countries, but doesn't explain **why** countries are at a particular level of development.
+
+:::
+::: {.column width="33%"}
+
+### Process
+
+- Structural transformation over time — sectoral shift, urbanization, demographic transition, the slow accumulation of state capacity.
+
+- Explanation for **why**, **when**, and **how** this change occurs.
+
+:::
+::: {.column width="34%"}
+
+### Project
+
+- A deliberate intervention by actors who claim the authority to direct someone else's trajectory.
+
+- Requires actors to undertake the project (design, bankrolling, implementation)
+
+- Generates politics
+
+:::
+:::
+
+## How are we approaching development?
+
+
+A claim like "development failed in Africa" might mean that outcomes are bad, or that the transformation stalled, or that the interventions did not work. Those are three separate claims, and I've designed this course to help you interrogate each of them.
+
+The six books we will read all address different components of development:
+
+- **Sen** conceptualizes development to help us measure it better. You can't do this without making a series of normative judgments!
+- **Koyama & Rubin** provide the most comprehensive, synthetic, historical view of what lead to the divergence in development trajectories across "the West" and late industrializers.
+- **Evans** is a canonical treatment of when states can effectively speed up development processes.
+- **Cramer, Sender & Oqubay** provide a sustained look at Africa and present a heterodox approach to what the development as a project community has gotten wrong there.
+- **Kentikelenis & Stubbs** look at how attempts by key international development organizations (IMF/World Bank) to guide development have fared
+- **Banerjee & Duflo** shift the focus from macroeconomies to households and consider how smaller scale interventions can sum to broader development trajectories.
+
+## Economic development and human development
+
+Growth in output per person and expansion in what people are able to do and be are related, but they are not equivalent.
+
+- Income purchases some capabilities more reliably than others
+- Two countries at similar income levels can differ substantially in life expectancy, schooling, and freedom from arbitrary power
+- Income is distributed unevenly within countries, and even within families
+
+Sen's contribution is to move beyond utilitarian conceptions of aggregate welfare and libertarian conceptions of absolute politicla freedom to instead think of income as one component of **capabilities** and how we might go about measuring development from a capabilities rather than income perspective
+
+Keep that in mind through the measures we are about to look at, most of which are built on income.
+
+
+# What Are the Stakes? {background-color="#990000"}
+
+## A $117 Trillion System
+
+::: {.columns}
+::: {.column width="35%"}
+
+**Scale:**
+
+- 80x larger than 1960
+- Top 10 economies = 67% of total
+
+**Inequality:**
+
+- All of Africa (54 countries) ≈ Texas
+- India (1.4B) ≈ UK (67M) in GDP — despite ~20x the population
+
+*Source: IMF World Economic Outlook (Oct 2025)*
+
+:::
+::: {.column width="65%"}
+
+![](img/fig-global-economy-2025-crop.webp){.colfig fig-alt="Voronoi treemap of the global economy by GDP, 2025"}
+:::
+:::
+
+
+## Extreme poverty over three decades {.bigfig}
+
+```{r}
+#| label: poverty-trend
+#| fig-align: center
+#| fig-width: 16
+#| fig-height: 7.4
+
+# The series is now annual, so label only the endpoints and the 2020 reversal
+# rather than every point.
+pov_lab <- pov %>%
+  filter(year %in% c(min(year), 2020, max(year))) %>%
+  mutate(lab_v = if_else(year == 2020, -1.4, -1.2),
+         lab_h = case_when(year == min(pov$year) ~ 0,
+                           year == max(pov$year) ~ 1,
+                           TRUE                  ~ 0.5))
+
+ggplot(pov, aes(x = year, y = headcount_ratio)) +
+  geom_line(color = iu_crimson, linewidth = 1.4) +
+  geom_point(data = pov_lab, color = iu_crimson, size = 3.2) +
+  geom_text(data = pov_lab,
+            aes(label = paste0(headcount_ratio, "%"), vjust = lab_v, hjust = lab_h),
+            color = iu_dark_text, size = 5.4, fontface = "bold") +
+  scale_y_continuous(limits = c(0, 50), labels = \(x) paste0(x, "%")) +
+  scale_x_continuous(breaks = seq(1990, 2025, 5)) +
+  labs(title = "Share of world population in extreme poverty",
+       subtitle = "$3.00 per day, 2021 PPP",
+       x = NULL, y = NULL,
+       caption = "World Bank, SI.POV.DDAY. Annual, 1990–2024 (2019 not reported).") +
+  theme_522()
+```
+
+- June 2025: the World Bank changed the threshold for extreme poverty from **$2.15/day (2017 PPP)** to **$3.00/day (2021 PPP)**
+- Same year, same household surveys: **713 million** below the old line, **838 million** below the new
+
+::: {.notes}
+847 million people below the line in 2024. The decline is one of the largest changes in human welfare on record and is concentrated in East and South Asia. It has slowed, and extreme poverty rose in 2020 by roughly 71 million, the first increase since 1998.
+:::
+
+
+## Where extreme poverty is concentrated
+
+::: {.columns}
+::: {.column width="50%"}
+
+### By region
+
+- Sub-Saharan Africa: **16%** of world population, **67%** of the extreme poor
+- Share rising — poverty fell faster elsewhere
+- Global aggregates increasingly describe one region
+
+:::
+::: {.column width="50%"}
+
+### By fragility
+
+- 37 fragile or conflict-affected economies
+- **15%** of world population, **50%** of the extreme poor
+- Poverty rate **40%** inside, **6%** elsewhere
+- Projected **~60%** of the extreme poor by 2030
+
+:::
+:::
+
+Increasingly a question of where states cannot govern their own territory, which calls for different remedies than slow growth does.
+
+::: {.notes}
+Underlying conflict numbers if they ask: UCDP recorded 65 state-based armed conflicts in 2025, the highest in the series since 1946, and 8 interstate conflicts, the most since 1945. UNHCR counted 117.8 million forcibly displaced at the end of 2025, down 4% on large-scale returns to Afghanistan, Syria, and Sudan — the first decline in a decade.
+:::
+
+
+## Two kinds of inequality, moving in opposite directions {.bigfig}
+
+```{r}
+#| label: between-within
+#| fig-align: center
+#| fig-width: 16
+#| fig-height: 7.4
+
+ineq %>%
+  pivot_longer(c(between, within), names_to = "component", values_to = "share") %>%
+  mutate(component = recode(component,
+                            between = "Between countries",
+                            within  = "Within countries")) %>%
+  ggplot(aes(x = factor(year), y = share, fill = component)) +
+  geom_col(width = 0.62, color = "white", linewidth = 1) +
+  geom_text(aes(label = paste0(share, "%")),
+            position = position_stack(vjust = 0.5),
+            color = "white", size = 5.6, fontface = "bold") +
+  scale_fill_manual(values = c("Between countries" = iu_crimson,
+                               "Within countries"  = iu_gray), name = NULL) +
+  labs(title = "Decomposition of global income inequality",
+       subtitle = "Theil index, share attributable to each component",
+       x = NULL, y = NULL,
+       caption = "World Inequality Report 2022, Figure 6. Rebuilt from the reported values.") +
+  theme_522() +
+  theme(legend.position = "bottom", axis.text.y = element_blank(),
+        panel.grid = element_blank())
+```
+
+::: {.notes}
+1820: nearly all global inequality is within countries, because nearly everywhere is poor. Industrialization opens a between-country gap peaking around 1980 at 57% of the total. Since then China and India close much of it while inequality inside countries rises, putting within-country back to 68% by 2020. Between-country convergence stalled around 2015 and reversed in 2020 — anything past 2020 is projection.
+:::
+
+## Human development
+
+```{r}
+#| label: hdi-trend
+#| fig-align: center
+#| fig-width: 16
+#| fig-height: 5.2
+#| out-width: "100%"
+
+ggplot(hdi, aes(x = year, y = hdi)) +
+  geom_line(color = iu_crimson, linewidth = 1.2) +
+  geom_point(color = iu_crimson, size = 2.8) +
+  scale_y_continuous(limits = c(0.58, 0.79)) +
+  scale_x_continuous(breaks = hdi$year) +
+  labs(title = "Global Human Development Index",
+       subtitle = "HDR 2025 vintage; 2023 is the latest actual data year",
+       x = NULL, y = NULL,
+       caption = "UNDP, Human Development Report 2025 statistical annex.") +
+  theme_522()
+```
+
+- Geometric mean of health, education, income
+- Global HDI **0.756**; inequality-adjusted **0.590**, so **22%** is lost to distribution
+- 2024's projected increase is the **smallest since 1990**
+- Low-HDI to very-high-HDI gap has widened **four years running**
+
+::: {.notes}
+The vintage problem, if it comes up: HDR 2021/22 reported two consecutive global declines in 2020 and 2021, the first on record, with over 90% of countries falling in one of those years. HDR 2025's revised back-series shows both years flat at 0.742. Both are accurate — UNDP rebuilds the whole historical series each year as inputs are revised. Worth raising when they ask which HDR to cite.
+:::
+
+## The same world, counted at four thresholds
+
+```{r}
+#| label: poverty-lines
+#| fig-align: center
+#| fig-width: 16
+#| fig-height: 5.6
+#| out-width: "100%"
+
+# Built by data/refresh-data.R, which pulls SI.POV.DDAY ($3.00), SI.POV.LMIC
+# ($4.20) and SI.POV.UMIC ($8.30), all 2021 PPP. Until that has run, this falls
+# back to the single-line chart so the deck still renders.
+lines_path <- "data/poverty-lines-world.csv"
+
+if (file.exists(lines_path)) {
+
+  pl <- read_csv(lines_path, show_col_types = FALSE) %>%
+    mutate(line = factor(line, levels = c("$8.30 a day", "$4.20 a day", "$3.00 a day")))
+
+  ends <- pl %>% group_by(line) %>% slice_max(year, n = 1, with_ties = FALSE) %>% ungroup()
+
+  ggplot(pl, aes(x = year, y = headcount_ratio, color = line)) +
+    geom_line(linewidth = 1.3) +
+    geom_point(size = 2.4) +
+    geom_text(data = ends,
+              aes(label = paste0(line, "  ", round(headcount_ratio, 1), "%")),
+              hjust = -0.06, size = 5, fontface = "bold", show.legend = FALSE) +
+    scale_color_manual(values = c("$8.30 a day" = "#9A8E8E",
+                                  "$4.20 a day" = "#C25B5B",
+                                  "$3.00 a day" = iu_crimson)) +
+    scale_y_continuous(limits = c(0, 100), labels = \(x) paste0(x, "%")) +
+    scale_x_continuous(expand = expansion(mult = c(0.02, 0.22))) +
+    labs(title = "Share of world population below each poverty line",
+         subtitle = "World Bank international poverty lines, 2021 PPP",
+         x = NULL, y = NULL,
+         caption = "World Bank, SI.POV.DDAY / SI.POV.LMIC / SI.POV.UMIC.") +
+    theme_522()
+
+} else {
+
+  ggplot() +
+    annotate("text", x = 0, y = 0, size = 6, color = iu_gray,
+             label = "Run data/refresh-data.R to build this figure") +
+    theme_void()
+
+}
+```
+
+- Excluded from chart - The **Multidimensional Poverty Index**, counts deprivations directly: **1.1 billion people**, 18.3% of the 6.3 billion it covers
+- It only covers 109 countries, so not directly comparable
+
+::: {.notes}
+MPI indicators, if asked: nutrition, child mortality, years of schooling, school attendance, cooking fuel, sanitation, water, electricity, housing, assets. 64.5% of the multidimensionally poor live in middle-income countries; sub-Saharan Africa and South Asia hold about 83%.
+:::
+
+## Comparing MDP to Income Threshold
+
+```{r}
+#| label: mpi-scatter
+#| fig-width: 8
+#| fig-height: 6.4
+#| fig-align: center
+#| out-width: "56%"
+
+# Data comes from data/make-mpi-scatter.R, which merges OPHI Global MPI 2025
+# Table 1 with World Bank SI.POV.DDAY. Until that script has been run, this
+# renders a placeholder rather than failing the build.
+mpi_path <- "data/mpi-vs-monetary.csv"
+
+if (file.exists(mpi_path)) {
+  mv <- read_csv(mpi_path, show_col_types = FALSE)
+
+  to_label <- bind_rows(
+    slice_max(mv, gap, n = 6),
+    slice_min(mv, gap, n = 3),
+    filter(mv, country %in% c("India", "Nigeria", "South Africa"))
+  ) |> distinct(iso3c, .keep_all = TRUE)
+
+  lab_layer <- if (has_ggrepel) {
+    ggrepel::geom_text_repel(data = to_label, aes(label = country),
+                             size = 4.2, color = iu_dark_text,
+                             min.segment.length = 0, seed = 42,
+                             max.overlaps = Inf)
+  } else {
+    geom_text(data = to_label, aes(label = country), size = 4,
+              color = iu_dark_text, hjust = -0.15, check_overlap = TRUE)
+  }
+
+  ggplot(mv, aes(x = monetary_incidence, y = mpi_incidence)) +
+    geom_abline(slope = 1, intercept = 0, color = iu_light_gray,
+                linetype = "dashed", linewidth = 0.6) +
+    geom_point(color = iu_crimson, size = 3, alpha = 0.75) +
+    lab_layer +
+    scale_x_continuous(limits = c(0, 100), labels = \(x) paste0(x, "%")) +
+    scale_y_continuous(limits = c(0, 100), labels = \(x) paste0(x, "%")) +
+    coord_equal() +
+    labs(x = "Monetary poverty, $3.00 per day",
+         y = "Multidimensional poverty",
+         caption = "UNDP/OPHI Global MPI 2025 Table 1; World Bank SI.POV.DDAY, most recent year per country.") +
+    theme_522()
+} else {
+  ggplot() +
+    annotate("text", x = 0, y = 0, size = 6, color = iu_gray,
+             label = "Run data/make-mpi-scatter.R to build this figure") +
+    theme_void()
+}
+```
+
+- One point per country; dashed line = the two measures agree
+- **57 of 89** sit above it — more people deprived than income-poor
+
+::: {.notes}
+The original is Figure 3 in the 2025 global MPI report, a ranked bar chart of 109 countries in portrait orientation, rebuilt here because it does not survive being fitted to a 16:9 slide and because the report's licensing is ambiguous. Kept at `teaching-notes/reference/mpi2025-figure3-original.png`.
+
+The point to make aloud: these are not one measure done well and one done badly. They are different quantities, and a policy built on one targets a different population than a policy built on the other.
+
+`make-mpi-scatter.R` prints how many countries fall above the line — use that count, not the report's.
+:::
+
+# Who does development {background-color="#990000"}
+
+## The landscape
+
+::: {.columns}
+::: {.column width="50%"}
+
+**Multilateral**
+
+- World Bank Group — $161.9B committed in FY2025; IDA21 carries $100B for FY2026–28
+- IMF
+- Regional banks: ADB around $40B, IDB $23.4B, EBRD €16.6B, AfDB $11B
+- AIIB and the New Development Bank, the China-linked entrants, smaller so far but growing
+
+**UN system**
+
+- UNDP: $4.9B in 2024, of which only 12% is flexible core funding
+
+:::
+::: {.column width="50%"}
+
+**Bilateral — the larger channel**
+
+- DAC ODA 2025: **$126.4B bilateral (72.5%)** vs $47.9B multilateral core
+- Of that bilateral total, **$23.0B** never leaves the donor — in-donor refugee costs, 13.2% of all ODA
+- Non-DAC providers add **$13.3B**
+
+**Private**
+
+- Gates Foundation: $9B annual payout, spending down by 2045
+- NGOs, private capital, blended finance
+
+**Larger than all official flows combined**
+
+- Remittances to low- and middle-income countries: **$685B** in 2024
+
+:::
+:::
+
+[DAC figures: OECD, *Preliminary ODA levels in 2025*, April 2026. Multilateral counts core contributions only — earmarked money routed through multilaterals is booked as bilateral.]{style="font-size:0.5em; color:#535054;"}
+
+::: {.notes}
+The 72.5% bilateral share overstates how much donors control directly, because earmarked "multi-bi" funding channelled through multilateral agencies is counted on the bilateral side. The most recent whole-system breakdown I could verify is 2021, when earmarked funding was 37% of all money reaching multilateral organisations, and 73% for UN agencies specifically. Use it as an order of magnitude, not a current figure.
+:::
+
+## The 2025 contraction in development finance
+
+- **USAID:** stop-work order January 2025, dissolved into State on July 1, over 80% of programs terminated
+- US foreign assistance: **$73.5B (FY24) → $47.3B (FY25)**, down 35.6%, lowest since 2004
+- DAC ODA: down **23.1% in real terms** to **$174.3B** — the largest annual decline on record
+- Donor giving now **0.26%** of combined GNI
+- Cuts: US **−56.9%** · Germany −17.4% · France −10.9% · UK −10.8%
+- Still meeting 0.7%: Norway, Luxembourg, Sweden, Denmark
+
+::: {.notes}
+Say plainly that they are entering the field at a moment when its financing model has changed and nobody knows the new steady state. This returns when we reach Kentikelenis and Stubbs.
+:::
+
+## Why explanation matters for practice
+
+- Development is a complex system: many causes, long lags, two-way feedback, non-exchangeable units
+- Identification is hard, and development is likely contingent
+- Every intervention still rest on a theory (or "theory of change") — loan conditions, cash transfers, industrial policy
+- Left implicit, that theory goes untested
+- Making it explicit, then testing it against evidence, can improve intervention
+
+::: {.notes}
+The failure mode to correct if the room drifts there: difficulty is a reason to be careful about what we claim, not a reason to stop asking.
+:::
+
+## Looking ahead
+
+- **Wednesday, August 26:** Sen, *Development as Freedom*, first half (Intro - Chapter 5)
+- Session notes plus your assigned role, five printed copies, at the start of class
+- While you read, focus especially on how Sen defines poverty and also how conceptualization and measurement require normative choices
+
+::: {.notes}
+Confirm the role rotation is posted to Canvas before they leave. If it is not up yet, assign Wednesday's four roles verbally now.
+:::

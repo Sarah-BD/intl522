@@ -56,11 +56,11 @@ To prepare, organize your reading notes around these questions: What is the rese
 
 | Component | Weight |
 |---|---|
-| Final project (individual; milestones Oct 9 · Nov 6 · Nov 30 · Dec 7 · Dec 16) | **30%** |
+| Final project (individual; milestones Oct 12 · Nov 6 · Nov 30 · Dec 7 · Dec 16) | **30%** |
 | Participation (incl. week-13 asynchronous discussion) | **25%** |
-| Session notes & discussion roles (credit/no-credit; best 18) | **20%** |
+| Session notes & discussion roles (credit/no-credit; best 17) | **20%** |
 | Data projects (macro, due Sep 4 · micro, due Nov 20) | **15%** |
-| Course précis (workshopped Oct 5; due Dec 14) | **10%** |
+| Course précis (workshopped Oct 12; due Dec 14) | **10%** |
 
 See the [assignments page](assignments.qmd) for full details on each component.
 
@@ -157,8 +157,6 @@ We read six books, roughly one every two weeks. Purchase, borrow, or use library
 All assigned articles are posted on [Canvas](https://canvas.iu.edu):
 
 - Amanda Kay McVety, "Wealth and Nations: The Origins of International Development Assistance," ch. 2 in Stephen J. Macekura & Erez Manela, eds., *The Development Century: A Global History* (Cambridge University Press, 2018), pp. 21–39
-- Réka Juhász, Nathan Lane & Dani Rodrik, "The New Economics of Industrial Policy" (2024)
-- Dani Rodrik & Joseph Stiglitz, "A New Growth Strategy for Developing Nations" (2024)
 - Charles I. Jones, "A.I. and Our Economic Future" (NBER Working Paper 34779, 2026)
 - Daron Acemoglu, "The Simple Macroeconomics of AI" (NBER Working Paper 32487, 2024)
 - Anton Korinek & Joseph Stiglitz, "Artificial Intelligence, Globalization, and Strategies for Economic Development" (NBER Working Paper 28453, 2021)

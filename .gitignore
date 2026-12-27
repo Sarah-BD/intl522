@@ -10,6 +10,11 @@ readings/
 teaching-notes/
 _archive/
 
+# --- Editing and print copies: _edit/ holds tracked-changes drafts,
+# and _print/ holds handout PDFs. Not for a public repo.
+_print/
+_edit/
+
 # --- OS / editor cruft ---
 .DS_Store
 .Rhistory

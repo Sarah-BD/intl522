@@ -17,10 +17,17 @@ subtitle: "Data sources, writing help, and where to go deeper"
 
 ### Micro (Project 2: the economic lives of the poor)
 
-- [DHS Program](https://dhsprogram.com/) — Demographic and Health Surveys (registration required, free)
-- [LSMS](https://www.worldbank.org/en/programs/lsms) — the World Bank's Living Standards Measurement Study household surveys
-- [Global Findex](https://www.worldbank.org/en/publication/globalfindex) — how adults save, borrow, make payments, and manage risk
-- [J-PAL Evaluations](https://www.povertyactionlab.org/evaluations) — randomized evaluations, many with public data
+Ready-made tables, no registration needed (see the [Data Project 2 quick-start guide](data-projects.qmd#dp2-guide) for step-by-step instructions):
+
+- [DHS STATcompiler](https://www.statcompiler.com) — Demographic and Health Survey indicators by wealth quintile, urban/rural residence, and region for 90+ countries (the [quick-start guide](data-projects.qmd#dp2-guide) also has a one-click download route)
+- [Global Findex 2025](https://www.worldbank.org/en/publication/globalfindex/download-data) — how adults save, borrow, pay, and cope with shocks, by income group (poorest 40% / richest 60%), residence, and sex
+- [FAO Rural Livelihoods Indicators (RuLIS) on FAOSTAT](https://www.fao.org/faostat/en/#data/RLIS) — household income sources, farm production, land, and credit from about 50 countries' household surveys
+
+Going further (raw microdata; free but registration and some coding required):
+
+- [DHS Program datasets](https://dhsprogram.com/data/) — the household and individual records behind STATcompiler
+- [LSMS](https://www.worldbank.org/en/programs/lsms) — the World Bank's Living Standards Measurement Study, the source for consumption and income
+- [J-PAL Evaluations](https://www.povertyactionlab.org/evaluations) — randomized evaluations, many with replication data
 - [IPUMS International](https://international.ipums.org/) — harmonized census microdata
 
 ## Development Research and Debate

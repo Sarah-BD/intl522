@@ -1,0 +1,729 @@
+---
+title: "Global Development"
+subtitle: "INTL-I 522 | Day 15 — The Economics Behind Cramer, Sender & Oqubay"
+author: "Prof. Sarah Bauerle Danzman"
+date: "2026-10-26"
+date-format: long
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    preview-links: auto
+    footer: "INTL-I 522 | Global Development"
+    transition: fade
+    width: 1600
+    height: 900
+    margin: 0.08
+    fig-align: center
+    fig-dpi: 300
+    auto-stretch: false
+    logo: iu-trident.png
+    title-slide-attributes:
+      data-background-image: iu-trident.png
+      data-background-size: 15%
+      data-background-position: 2% 2%
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Adapted in part from INTL 503 (Summer 2026): Day 9 (national income identity),
+# Day 13 (savings gap scatter), and from INTL 522 Day 8 (learning curve,
+# trade-model assumptions).
+# Required: install.packages(c("ggplot2", "dplyr", "scales"))
+
+library(ggplot2)
+library(dplyr)
+library(scales)
+
+iu_crimson <- "#990000"
+iu_cream <- "#EDEBEB"
+iu_gray <- "#535054"
+iu_light_gray <- "#7E7E7E"
+iu_dark_text <- "#2C3E50"
+iu_green <- "#1B5E3F"
+iu_navy <- "#1F3A5F"
+
+theme_dev <- function(base_size = 20) {
+  theme_minimal(base_size = base_size) +
+    theme(
+      plot.title = element_text(color = iu_crimson, face = "bold", size = rel(1.15),
+                                margin = margin(t = 5, b = 5)),
+      plot.subtitle = element_text(color = iu_gray, size = rel(0.85),
+                                   margin = margin(b = 10)),
+      plot.caption = element_text(color = iu_light_gray, size = rel(0.62),
+                                  hjust = 0, margin = margin(t = 10)),
+      axis.title = element_text(color = iu_dark_text, size = rel(0.85)),
+      axis.text = element_text(color = iu_gray, size = rel(0.8)),
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#E5E5E5", linewidth = 0.4),
+      legend.position = "bottom",
+      legend.title = element_blank(),
+      plot.margin = margin(t = 8, r = 14, b = 12, l = 12)
+    )
+}
+```
+
+## Today's Plan
+
+::: {.callout-important icon=false title="Today's Big Question"}
+**Why do Cramer, Sender, and Oqubay argue that growth in a poor economy depends on investment, exports, and the price of food, and how much of that argument does standard macroeconomics support?**
+:::
+
+<table class="plan-table">
+<thead><tr><th>Section</th><th>What we'll cover</th></tr></thead>
+<tbody>
+<tr><td class="sec">1 · Where Growth Comes From</td><td>Define total factor productivity and explain why it matters and why it is hard to measure</td></tr>
+<tr><td class="sec">2 · The National Income Identity</td><td>Derive S − I = X − M and explain what it can and cannot tell us about causation</td></tr>
+<tr><td class="sec">3 · Three Constraints on Investment-Led Growth</td><td>Trace how finance, food prices, and foreign exchange limit an investment push</td></tr>
+<tr><td class="sec">4 · Why Manufacturing, and Why Intervene</td><td>Connect Day 8's trade model to Kaldor's growth laws and "getting prices wrong"</td></tr>
+<tr><td class="sec">5 · The Argument in Full</td><td>Locate each chapter of Part II in a single chain of reasoning</td></tr>
+</tbody>
+</table>
+
+::: {.notes}
+Part II of Cramer et al. is the most technical stretch of the course so far, and the chapters assume a good deal of macroeconomics without stopping to build it. Today we build it. The goal is that by the end of the framing you can take any policy the authors recommend in chapters 4 through 6 and explain which economic constraint it is meant to relax. The economics here is standard: a production function, an accounting identity, a balance-of-payments condition. What is distinctive about the book is the direction of causation the authors assume and the conclusions they draw about the state.
+:::
+
+# Where Growth Comes From {background-color="#990000"}
+
+## Output depends on inputs and on how productively they are combined
+
+::: {.callout-important appearance="minimal" icon=false}
+An economy can grow by using more machines and more workers (this is called the "extensive margin"), or by getting more output from the machines and workers it already has (this is the "intensive margin"). Total factor productivity is the measure for how societies can get more output from the same stock of input.
+:::
+
+::: {style="font-size:1.15em; margin-top:0.6em;"}
+**Production function** (Cobb–Douglas):
+$$Y = A \, K^{\alpha} \, L^{1-\alpha}$$
+
+**In growth rates** (the growth-accounting equation):
+$$g_Y \;=\; \underbrace{g_A}_{\text{TFP growth}} \;+\; \underbrace{\alpha \, g_K}_{\text{capital}} \;+\; \underbrace{(1-\alpha)\, g_L}_{\text{labor}}$$
+:::
+
+- $Y$ output · $K$ capital stock · $L$ labor · $\alpha$ capital's share of income
+- $A$ = **total factor productivity (TFP)**: technology, organization, skills, and the efficiency of allocation
+
+::: {.notes}
+Start with the plain-language idea in the box before any notation. There are two ways to get more output: add inputs, or use inputs better. The production function writes that down. Output Y depends on the capital stock K, the labor force L, and a term A that multiplies everything. A is total factor productivity. It raises the productivity of capital and labor together, which is why it is called total factor productivity rather than labor productivity. Taking growth rates turns the multiplicative function into an additive one, and that is the equation economists actually use. Output growth equals TFP growth, plus capital growth weighted by capital's share of income, plus labor growth weighted by labor's share. The weight alpha is usually set from national accounts as the share of income paid to capital, typically somewhere around 0.3 to 0.4. Hold onto that detail, because it turns out to matter a lot. The key thing about A: nobody measures it directly. It is whatever is left of output growth after measured capital and labor have been accounted for.
+:::
+
+## Capital alone runs into diminishing returns {.bigfig}
+
+```{r}
+#| label: diminishing-returns
+#| fig-width: 13
+#| fig-height: 6.2
+#| fig-alt: "Output per worker plotted against capital per worker. The lower curve, labeled A = 1, rises steeply at first and then flattens, showing diminishing returns to capital. The upper curve, labeled A = 1.5, lies above it at every level of capital. An arrow from point a to point b along the lower curve shows a large increase in capital producing a small increase in output; an arrow from point b up to point c shows a rise in TFP raising output at the same level of capital."
+
+k <- seq(0, 10, length.out = 300)
+a_lo <- 1; a_hi <- 1.5; alpha <- 0.4
+dd <- rbind(
+  data.frame(k = k, y = a_lo * k^alpha, curve = "TFP: A = 1"),
+  data.frame(k = k, y = a_hi * k^alpha, curve = "TFP: A = 1.5")
+)
+pa <- c(2, a_lo * 2^alpha); pb <- c(8, a_lo * 8^alpha); pc <- c(8, a_hi * 8^alpha)
+
+ggplot(dd, aes(k, y, color = curve)) +
+  geom_line(linewidth = 1.6) +
+  annotate("segment", x = pa[1], y = pa[2], xend = pb[1] - 0.15, yend = pb[2],
+           arrow = arrow(length = unit(0.25, "cm")), color = iu_gray, linewidth = 0.9) +
+  annotate("segment", x = pb[1], y = pb[2] + 0.05, xend = pc[1], yend = pc[2] - 0.08,
+           arrow = arrow(length = unit(0.25, "cm")), color = iu_crimson, linewidth = 1.1) +
+  annotate("point", x = c(pa[1], pb[1], pc[1]), y = c(pa[2], pb[2], pc[2]),
+           size = 4, color = iu_dark_text) +
+  annotate("text", x = pa[1] - 0.2, y = pa[2] + 0.12, label = "a", fontface = "bold", size = 7) +
+  annotate("text", x = pb[1] + 0.25, y = pb[2] - 0.12, label = "b", fontface = "bold", size = 7) +
+  annotate("text", x = pc[1] - 0.25, y = pc[2] + 0.12, label = "c", fontface = "bold", size = 7) +
+  annotate("text", x = 5, y = 1.05, label = "a → b: capital per worker quadruples,\noutput per worker rises about 74%",
+           color = iu_gray, size = 5.6, hjust = 0.5, lineheight = 0.95) +
+  annotate("text", x = 8.35, y = (pb[2] + pc[2]) / 2, label = "b → c: TFP rises,\nsame capital",
+           color = iu_crimson, size = 5.6, hjust = 0, fontface = "bold", lineheight = 0.95) +
+  scale_color_manual(values = c("TFP: A = 1" = iu_gray, "TFP: A = 1.5" = iu_crimson)) +
+  scale_x_continuous(limits = c(0, 10.8), breaks = NULL) +
+  scale_y_continuous(limits = c(0, 3.6), breaks = NULL) +
+  labs(title = "Diminishing returns to capital, and what TFP adds",
+       subtitle = "Output per worker as a function of capital per worker, y = A·k^0.4 (illustrative)",
+       x = "Capital per worker (k)", y = "Output per worker (y)") +
+  theme_dev(base_size = 21)
+```
+
+::: {.notes}
+This is the core reason TFP matters for development. Look along the grey curve. Each additional unit of capital per worker raises output by less than the one before, because the same workers are spreading their time over more machines. Going from a to b, capital per worker quadruples and output per worker rises by about three quarters. Keep pushing capital and the curve keeps flattening. That is the Solow result: capital accumulation by itself cannot sustain growth in output per worker forever. What can is the jump from b to c. A higher A shifts the whole curve up, so the same capital produces more. In the long run, sustained growth in living standards requires TFP growth. Connect this to Koyama and Rubin, who said that Smithian growth runs into diminishing returns in the absence of sustained innovation. This curve is that statement in a picture. And it is the point Cramer et al. have to answer, because their strategy is built around raising investment.
+:::
+
+## Differences in TFP account for much of the gap between rich and poor countries
+
+<table class="plan-table" style="font-size:30px;">
+<thead><tr><th>Finding</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td class="sec">Solow (1957); Abramovitz (1956)</td><td>Most of U.S. growth in output per worker could not be explained by more capital. Abramovitz called the residual "some sort of measure of our ignorance."</td></tr>
+<tr><td class="sec">Hall &amp; Jones (1999)</td><td>Differences in output per worker across countries are driven mainly by differences in productivity, not in capital or schooling.</td></tr>
+<tr><td class="sec">Caselli (2005)</td><td>Measured capital and human capital explain about 40% of the cross-country variance in income per worker; roughly 60% is left to TFP.</td></tr>
+<tr><td class="sec">East Asia debate (Young 1995; Krugman 1994)</td><td>Was the "miracle" mostly accumulation (and so bound to slow), or productivity growth? Cramer et al. discuss this on p. 78.</td></tr>
+</tbody>
+</table>
+
+::: {.callout-tip appearance="minimal" icon=false}
+If TFP is most of the story, development policy should focus on whatever raises productivity. The hard question is what that is.
+:::
+
+::: {.notes}
+The empirical case for caring about TFP comes from two kinds of exercise. Growth accounting asks how much of one country's growth over time comes from each source. Solow's 1957 paper found that most of U.S. growth in output per worker was residual, and Abramovitz, a year earlier, described the residual as some sort of measure of our ignorance about the causes of growth. Development accounting asks the same question across countries at a point in time. Hall and Jones in 1999 and Caselli's 2005 Handbook chapter both conclude that measured inputs explain less than half the income gap: in Caselli's baseline, about 40 percent of the variance in log income per worker. The East Asia debate in the 1990s, which Cramer et al. discuss on page 78, applied growth accounting to the tigers. Young and Krugman argued that East Asian growth was mostly accumulation, so it would slow like the Soviet Union's. Others found substantial TFP growth. The policy implication of all this is in the bottom box. If productivity is the main source of the gap, we need to know what raises productivity. Notice that the residual itself does not tell us.
+:::
+
+## TFP is a residual, so its size depends on assumptions
+
+```{r}
+#| label: tfp-sensitivity
+#| fig-width: 13.5
+#| fig-height: 4.6
+#| fig-alt: "Three stacked horizontal bars, each summing to 6 percent output growth. With capital share 0.3, capital contributes 2.4 points, labor 1.4, and TFP 2.2. With capital share 0.4, capital contributes 3.2, labor 1.2, and TFP 1.6. With capital share 0.5, capital contributes 4.0, labor 1.0, and TFP 1.0."
+
+gY <- 6; gK <- 8; gL <- 2
+alphas <- c(0.3, 0.4, 0.5)
+ga <- do.call(rbind, lapply(alphas, function(a) {
+  cap <- a * gK; lab <- (1 - a) * gL; tfp <- gY - cap - lab
+  data.frame(alpha = paste0("Assume capital share α = ", a),
+             source = factor(c("Capital", "Labor", "TFP (residual)"),
+                             levels = c("TFP (residual)", "Labor", "Capital")),
+             pts = c(cap, lab, tfp))
+}))
+ga$alpha <- factor(ga$alpha, levels = rev(unique(ga$alpha)))
+
+ggplot(ga, aes(x = pts, y = alpha, fill = source)) +
+  geom_col(width = 0.62, color = "white", linewidth = 0.8) +
+  geom_text(aes(label = sprintf("%.1f", pts)), position = position_stack(vjust = 0.5),
+            color = "white", fontface = "bold", size = 7) +
+  scale_fill_manual(values = c("Capital" = iu_gray, "Labor" = iu_light_gray,
+                               "TFP (residual)" = iu_crimson),
+                    breaks = c("Capital", "Labor", "TFP (residual)")) +
+  scale_x_continuous(limits = c(0, 6.05), breaks = 0:6,
+                     labels = function(x) paste0(x, " pts")) +
+  labs(title = "Same economy, same data, three different TFP estimates",
+       subtitle = "Output grows 6%, capital 8%, labor 2% a year (illustrative numbers)",
+       x = "Contribution to output growth (percentage points)", y = NULL) +
+  theme_dev(base_size = 20) +
+  theme(panel.grid.major.y = element_blank())
+```
+
+- TFP is calculated, never observed: output growth minus measured inputs
+- $\alpha$ comes from income shares, which equal output elasticities only under perfect competition
+- Capital stocks are estimated (assumed depreciation); informal output is not measured by authorities, so capital stock estimates are worse in countries with large informal sectors (most developing countries)
+
+::: {.notes}
+This is the measurement problem in one picture, and the numbers are deliberately simple so you can check them. Suppose we observe output growing at 6 percent, the capital stock at 8 percent, and labor at 2 percent. Everything depends on alpha. With alpha at 0.3, capital contributes 2.4 points, labor 1.4, and TFP is 2.2, more than a third of growth. With alpha at 0.5, capital contributes 4 points and TFP falls to 1, a sixth of growth. Nothing about the economy changed; only the assumption did. And alpha is not observed either. It is set equal to capital's share of national income, which equals the true output elasticity of capital only if factor markets are competitive and returns to scale are constant. Add the other problems: the capital stock is built up from past investment with an assumed depreciation rate; labor should be adjusted for schooling and hours; and in many African economies large parts of output are informal and estimated, which is Jerven's point that Cramer et al. cite. Every error in measuring output or inputs ends up in the residual.
+:::
+
+## Cramer et al. reject TFP accounting, and this is central to the arguments they make in Part II
+
+::: {style="display:flex; flex-direction:column; justify-content:space-evenly; min-height:600px; font-size:1.05em;"}
+
+**1 · Unsupported Assumptions.** Growth accounting assumes perfect competition, full employment, constant returns, and easy substitution between capital and labor. South African coal and Korean steel were neither competitive nor constant-returns (pp. 78–79).
+
+**2 · TFP measures cannot be verified.** TFP is a residual, which means it is *inferred* given the growth accounting model and imperfect measures of the inputs. Aggregate production functions "ask the wrong question, which they try to answer with the wrong data" and "can never be refuted empirically" (Felipe and McCombie, quoted p. 79).
+
+**3 · Technology arrives inside machines.** Innovation is "embodied in the capital stock," so separating capital accumulation from productivity growth is artificial (p. 81). On this view, raising investment is how a poor economy acquires new technology.
+
+:::
+
+::: {.notes}
+Here is where the economics connects to the book. Cramer et al. do not deny that productivity matters. They deny that TFP accounting tells you anything useful about how to raise it. The first objection is about assumptions: growth accounting treats the economy as one competitive sector with constant returns, and the authors' examples, South African coal in the apartheid era and Korean steel, were concentrated, politically coordinated industries. The second is that the residual cannot be refuted: any growth the inputs do not explain is simply labelled productivity. The third objection matters most for the rest of the book. If new technology arrives inside new machines, as a faster textile pattern-cutter does, then accumulation and productivity growth are not separable. A country raises its productivity by investing. That is why Part II is built around the investment ratio, and it is the authors' answer to the diminishing-returns picture two slides back. Keep that in mind: the next section asks where the investment comes from.
+:::
+
+# The National Income Identity {background-color="#990000"}
+
+## (Very Simple) Math!
+
+::: {style="display:flex; flex-direction:row; gap:2.5rem; align-items:center;"}
+
+::: {style="flex:0 0 58%;"}
+
+**1 · Output equals spending on it:**
+$$Y = C + I + G + (X - M)$$
+
+**2 · National saving is income not consumed:**
+$$S \equiv Y - C - G$$
+
+**3 · Substitute (1) into (2):**
+$$S = I + (X - M)$$
+
+**4 · Rearrange:**
+$$\underbrace{S - I}_{\text{net lending abroad}} \;=\; \underbrace{X - M}_{\text{current account}}$$
+
+:::
+
+::: {style="flex:1;"}
+
+::: {.callout-important appearance="minimal" icon=false}
+A country that invests more than it saves ($I > S$) must import more than it exports ($M > X$), and the gap is financed from abroad.
+:::
+
+::: {.callout-tip appearance="minimal" icon=false}
+Equivalently: $I = S + (M - X)$. Investment is financed by domestic saving plus foreign saving.
+:::
+
+:::
+
+:::
+
+::: {.notes}
+This is the derivation from IPE, and I want to walk it once more because the rest of the day uses it. Output equals spending on output: consumption, investment, government purchases, and net exports. National saving is income that neither households nor government consume. Substitute and the C and G cancel, leaving saving equal to investment plus net exports. Rearranged: saving minus investment equals exports minus imports. It is an identity, true by construction. For development the useful version is the one in the second box. Investment equals domestic saving plus foreign saving, where foreign saving is the current-account deficit. A poor country that wants to invest more than it saves has to run a current-account deficit, and someone abroad has to finance it, through aid, loans, or foreign direct investment. Every policy argument in chapters 4 and 5 operates inside this constraint.
+:::
+
+## Many components of Y look different in developing countries
+<table class="plan-table" style="font-size:29px;">
+<thead><tr><th>Term</th><th>What it mostly consists of</th><th>Where Cramer et al. discuss it</th></tr></thead>
+<tbody>
+<tr><td class="sec">C · Consumption</td><td>For low-paid wage workers, about 75% of income goes on food and other basic wage goods</td><td>Ch. 4, pp. 95–98</td></tr>
+<tr><td class="sec">I · Investment</td><td>Machinery, factories, roads, power, irrigation; much of it imported</td><td>Ch. 4, pp. 77–93</td></tr>
+<tr><td class="sec">G · Government</td><td>Public investment in infrastructure; in Ethiopia, 18.6% of GDP by 2011</td><td>Ch. 4, pp. 92–93</td></tr>
+<tr><td class="sec">X · Exports</td><td>The country's main source of foreign exchange (because usually sold in USD) </td><td>Ch. 5</td></tr>
+<tr><td class="sec">M · Imports</td><td>Capital goods and intermediate inputs; China's imports were over 80% capital and intermediate goods, 1965–2007</td><td>Ch. 4, pp. 102–104; ch. 5, p. 111</td></tr>
+</tbody>
+</table>
+
+::: {.notes}
+The identity is the same in every economy, but the content of each term differs, and the differences drive the book's argument. Consumption by the people Cramer et al. care most about, low-paid wage workers, is mostly food. Investment in a poor economy means machines and infrastructure, and much of the machinery has to be imported because it is not made domestically. Government spending in their account is above all public investment. Exports matter primarily as the source of the foreign exchange that pays for imports. And imports are mostly the capital goods and inputs that investment requires. Once you see the terms this way, three connections follow. More investment means more imports. More employment means more demand for food. And more imports require more exports. Those are the three constraints in the next section.
+:::
+
+## The Income Identity doesnt' tell us what comes first
+
+<table class="plan-table" style="font-size:29px;">
+<thead><tr><th></th><th>Savings first (McKinnon–Shaw; the IPE "savings gap")</th><th>Investment first (Keynes–Kalecki; Cramer et al.)</th></tr></thead>
+<tbody>
+<tr><td class="sec">Causal story</td><td>Households and the state save; financial markets channel the savings to investors</td><td>Investment creates incomes and profits, and saving out of those incomes follows</td></tr>
+<tr><td class="sec">Binding constraint</td><td>A shortage of saving</td><td>A shortage of demand, and of the confidence to invest</td></tr>
+<tr><td class="sec">Policy</td><td>Raise saving; liberalize interest rates and finance; attract foreign capital</td><td>The state leads investment (public investment, development banks, directed credit); saving catches up</td></tr>
+<tr><td class="sec">Evidence cited</td><td>High savers grow fast (next slide)</td><td>East Asian investment rose before saving did; financial liberalization shows no link to growth (pp. 82–86)</td></tr>
+</tbody>
+</table>
+
+::: {.callout-important appearance="minimal" icon=false}
+Both views satisfy $S - I = X - M$ at every moment. They disagree about which variable moves first and which one adjusts.
+:::
+
+::: {.notes}
+This is the single most important slide for understanding chapter 4. In IPE we learned the savings-gap view: poor countries save little, low saving means low investment, and foreign capital can fill the gap. That is the McKinnon–Shaw logic. Raise saving, let interest rates rise to market levels, and finance will flow to the best investments. Cramer et al. take the Keynes–Kalecki view. Investment comes first. When a firm or the state builds a factory, it pays wages and generates profits, and part of those incomes is saved. Saving rises to match investment. Meade's line, which the authors quote on page 86: Keynes moved economists from a dog called saving wagging its tail labelled investment to a dog called investment wagging its tail labelled saving. The policy implications are opposite. If saving is the constraint, you liberalize finance and wait. If demand and confidence are the constraint, the state has to lead. The callout is the point students most often miss: the identity is satisfied under both stories. It is a constraint, not a theory of causation.
+:::
+
+## High-saving economies have grown faster, which both views can explain {.bigfig}
+
+```{r}
+#| label: savings-growth
+#| fig-width: 13
+#| fig-height: 6.4
+#| fig-alt: "Scatter plot of 20 developing economies, average gross domestic savings as a percent of GDP against average real GDP growth, 1990 to 2019. A dashed fitted line slopes upward. China, South Korea, Malaysia, Thailand, and Indonesia have high savings and high growth; Kenya, Senegal, and Pakistan have low savings and lower growth; Mexico, Brazil, Argentina, and South Africa sit in the middle."
+
+sav <- read.csv("data/savings_annual.csv")
+gro <- read.csv("data/growth_annual.csv")
+
+sg <- sav %>%
+  group_by(country) %>%
+  summarise(savings = mean(gds_pct_gdp, na.rm = TRUE), .groups = "drop") %>%
+  left_join(gro %>% group_by(country) %>%
+              summarise(growth = mean(gdp_growth, na.rm = TRUE), .groups = "drop"),
+            by = "country")
+
+nud <- data.frame(
+  country = c("South Korea", "Thailand", "Indonesia", "China", "Mexico", "Brazil",
+              "Argentina", "South Africa", "Kenya", "Ghana", "Senegal"),
+  nx = c(0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.4, -0.5, 0.4, 0.4, 0.4),
+  ny = c(0.3, -0.25, 0.4, -0.4, -0.3, 0.25, 0.35, -0.35, 0.3, 0.3, -0.35),
+  hj = c(0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0)
+)
+sg <- left_join(sg, nud, by = "country")
+
+ggplot(sg, aes(savings, growth)) +
+  geom_smooth(method = "lm", se = FALSE, color = iu_light_gray,
+              linetype = "dashed", linewidth = 0.9) +
+  geom_point(data = subset(sg, is.na(nx)), color = iu_gray, size = 3.2, alpha = 0.7) +
+  geom_point(data = subset(sg, !is.na(nx)), color = iu_crimson, size = 4) +
+  geom_text(data = subset(sg, !is.na(nx)),
+            aes(x = savings + nx, y = growth + ny, label = country, hjust = hj),
+            color = iu_dark_text, size = 5.2, fontface = "bold") +
+  scale_x_continuous(labels = function(x) paste0(x, "%")) +
+  scale_y_continuous(labels = function(x) paste0(x, "%")) +
+  labs(title = "Savings and growth move together",
+       subtitle = "20 developing economies, averages over 1990–2019",
+       x = "Gross domestic savings, % of GDP",
+       y = "Real GDP growth, % per year",
+       caption = "Source: World Bank WDI (NY.GDS.TOTL.ZS) and IMF WEO via Our World in Data, 1990–2019 averages; retrieved July 2026.\nReused from INTL 503, Day 13.") +
+  theme_dev(base_size = 20)
+```
+
+::: {.notes}
+This is the scatter from the IPE savings-gap lecture, using the same World Development Indicators data. The relationship slopes upward: China, Korea, Malaysia, Thailand, and Indonesia saved a lot and grew fast; Kenya, Senegal, and Pakistan saved little and grew more slowly. In IPE we interpreted this as saving driving growth. The point today is that the picture is equally consistent with Cramer et al.'s story. If investment and growth raise incomes and profits, saving rises as a result. Korea's high saving rate came after its investment surge, not before it, which is the authors' point on page 84. A cross-sectional correlation cannot distinguish the two. Notice where Africa sits: Ghana grew respectably on low measured saving, which also cuts against a strict savings-first view.
+:::
+
+## Cramer et al.'s evidence that investment can precede savings
+
+::: {style="display:flex; flex-direction:column; justify-content:space-evenly; min-height:640px; font-size:1.12em;"}
+
+**East Asia.** Investment rose from 10% of GDP (Korea) and 16% (Taiwan) in the 1950s to over 30% in the 1980s; China's rose from 25% to over 35% by 1995–2000. Investment rose before saving did (pp. 82, 84).
+
+**Demand-led investment.** Ethiopia's public urban-housing program created a domestic cement industry; Angola's oil-funded housing boom created building materials, brewing, and canning firms (p. 85).
+
+**Finance.** No causal link between financial liberalization and growth; liberalization in Latin America was followed by crises such as Mexico's 1994–95 "Tequila Crisis" (pp. 83–84).
+
+**Public investment crowds in private investment.** A World Bank study of 26 African countries finds a positive association (p. 92).
+
+:::
+
+[Source: Cramer, Sender & Oqubay (2020), ch. 4, with page references as shown.]{.cite}
+
+::: {.notes}
+These are the four pieces of evidence the authors lean on for the investment-first view. Run through them quickly; you have read them. Two observations as we go. First, the authors also concede, on page 86, that the econometric evidence on saving and investment in African economies is mixed and varies by country, and that the cycle has to start somewhere, often with borrowing, directed credit, forced saving, or wage repression. The investment-first view does not say finance is irrelevant; it says the state can create the conditions under which saving follows. Second, notice the role of demand in the Ethiopia and Angola cases. Firms invested because they expected a growing market. This is the passage on page 87 we connected to Koyama and Rubin last week: demand propels investment.
+:::
+
+## An investment push shows up in the identity as a current-account deficit
+
+::: {style="display:flex; flex-direction:column; justify-content:space-evenly; min-height:640px;"}
+
+::: {style="font-size:1.2em; text-align:center;"}
+$$\uparrow I \;\;\text{with}\;\; S \;\text{slow to adjust} \;\;\Longrightarrow\;\; \downarrow (S - I) \;\;\Longrightarrow\;\; \downarrow (X - M)$$
+:::
+
+<table class="plan-table" style="font-size:31px;">
+<thead><tr><th>If the current-account deficit widens, it must be financed by…</th><th>Risk Cramer et al. identify</th></tr></thead>
+<tbody>
+<tr><td class="sec">Aid</td><td>Volatile, follows donor fashions, comes with conditions (pp. 103–104)</td></tr>
+<tr><td class="sec">Portfolio flows ("hot money")</td><td>Flee unpredictably; prone to "manias and panics" (p. 103)</td></tr>
+<tr><td class="sec">Commercial and Chinese credit lines</td><td>Debt service in foreign currency; often opaque (p. 103)</td></tr>
+<tr><td class="sec">Exports</td><td>Reduce the deficit itself, which makes them the authors' preferred answer</td></tr>
+</tbody>
+</table>
+
+:::
+
+::: {.notes}
+Now put the investment-first view back into the identity. If the state pushes investment up faster than saving responds, saving minus investment falls, so exports minus imports must fall: the country imports more than it exports. In practice this is the import spike Cramer et al. describe when Ethiopia built the Grand Ethiopian Renaissance Dam and when Côte d'Ivoire renewed its infrastructure. That deficit has to be financed. The table lists the options and the risk the authors attach to each. Aid is volatile and conditional. Portfolio money flees. Commercial and Chinese loans have to be serviced in foreign currency. The one option that does not add a liability is earning more foreign exchange through exports, which shrinks the deficit instead of financing it. That is why the authors move from investment in chapter 4 to trade in chapter 5. It also explains why Ethiopia's 2023 default matters for evaluating the book: it is what happens when the deficit is financed by borrowing and exports do not grow fast enough.
+:::
+
+# Three Constraints on Investment-Led Growth {background-color="#990000"}
+
+## Cramer et al. treat growth as a sequence of constraints
+
+<table class="plan-table" style="font-size:28px;">
+<thead><tr><th style="width:6%;">Step</th><th style="width:30%;">Claim</th><th>Constraint it creates</th><th>Authors' response</th></tr></thead>
+<tbody>
+<tr><td class="sec" style="width:6%;">1</td><td>Growth needs a high investment ratio</td><td>Finance</td><td>Investment generates saving; public investment, development banks, directed credit</td></tr>
+<tr><td class="sec" style="width:6%;">2</td><td>Investment raises employment and demand for food</td><td>Wage-goods inflation</td><td>Agricultural productivity; food price stabilization</td></tr>
+<tr><td class="sec" style="width:6%;">3</td><td>Investment needs imported machinery and inputs</td><td>Foreign exchange</td><td>Rapid export growth</td></tr>
+<tr><td class="sec" style="width:6%;">4</td><td>Exports must grow fast</td><td>Competitiveness</td><td>An undervalued exchange rate; use of WTO policy space</td></tr>
+<tr><td class="sec" style="width:6%;">5</td><td>Support must go where returns are highest</td><td>Choosing priorities</td><td>Four criteria; unbalanced growth; linkages</td></tr>
+<tr><td class="sec" style="width:6%;">6</td><td>Support must not become rent</td><td>Discipline</td><td>Reciprocal control</td></tr>
+</tbody>
+</table>
+
+[This table is my summary of chs. 4–6 and 10, not the authors'.]{.cite}
+
+::: {.notes}
+This table is the map for the rest of the framing, and I'd suggest students keep it next to their notes on chapters 4 through 6. Each row solves the problem the previous row created. Investment is the engine. Investment raises demand for food, which can push up prices. Investment requires imports, which require exports. Exports require competitiveness. Scarce resources have to be targeted. And support has to be disciplined so it does not turn into rents. The next three slides take the first three constraints one at a time and connect each to the identity. Steps 4 to 6 come in section 4 and in chapter 6.
+:::
+
+## Constraint 1: investment has to be financed before saving catches up
+
+::: {style="display:flex; flex-direction:column; justify-content:space-evenly; min-height:620px;"}
+
+<table class="plan-table" style="font-size:31px;">
+<thead><tr><th>Source of finance</th><th>How it works</th><th>Who bears the cost</th></tr></thead>
+<tbody>
+<tr><td class="sec">Domestic saving</td><td>Retained profits, household and government saving</td><td>Consumers who defer consumption</td></tr>
+<tr><td class="sec">Foreign saving</td><td>Aid, loans, FDI (the current-account deficit)</td><td>Future taxpayers, through debt service</td></tr>
+<tr><td class="sec">Inflationary finance</td><td>Central bank finances the deficit; rising prices cut real wages and shift income to profits and the state</td><td>Wage workers ("forced saving")</td></tr>
+<tr><td class="sec">Financial repression</td><td>Directed credit at negative real interest rates</td><td>Depositors, whose savings earn less than inflation</td></tr>
+</tbody>
+</table>
+
+::: {.callout-tip appearance="minimal" icon=false}
+Kalecki: "workers spend what they get, capitalists get what they spend." Shifting income toward profits raises saving, because profit earners save more (p. 95).
+:::
+
+:::
+
+::: {.notes}
+The investment-first view still has to answer the timing question: what pays for the factory before the saving it generates shows up? The table lists the four main answers, and the third column is the one to pay attention to, because each source has a different set of losers. Inflationary finance is the one the authors discuss most frankly on page 95. When the central bank finances a deficit, prices rise faster than wages, real wages fall, and income shifts to profits and to the state. Because profit earners save a larger share of their income than workers do, aggregate saving rises. This is called forced saving, and it is how many late developers, including Ethiopia, financed their investment pushes. Financial repression, Ethiopia's other tool, pays for cheap credit to investors by giving depositors negative real returns. The authors are open that the start-up phase often runs on wage repression. That is a real cost for a book whose stated priority is the welfare of wage workers, and it connects directly to the next constraint.
+:::
+
+## Constraint 2: rising food prices can halt an investment push
+
+::: {style="display:flex; flex-direction:row; align-items:stretch; gap:0.6rem; margin-top:1.2em; font-size:1.0em; text-align:center;"}
+
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Investment rises**<br>more jobs, more wage income
+:::
+::: {style="align-self:center; font-size:1.6em; color:#990000;"}
+→
+:::
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Food demand rises**<br>workers spend ~75% of income on food
+:::
+::: {style="align-self:center; font-size:1.6em; color:#990000;"}
+→
+:::
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Food prices rise**<br>if farm supply is slow to respond
+:::
+::: {style="align-self:center; font-size:1.6em; color:#990000;"}
+→
+:::
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Wages or profits squeezed**<br>turnover, unrest, lower investment
+:::
+
+:::
+
+::: {style="margin-top:1.6em; font-size:1.15em;"}
+- Kalecki's condition: "there must be no inflationary price increase of necessities" (p. 96)
+- Most of the rural poor are **net food buyers**, so food inflation hurts them too (p. 97)
+- Ethiopian flower and textile firms lose workers as food costs rise (p. 96)
+- The policy response: agricultural productivity (irrigation) and food price stabilization (pp. 97–98)
+:::
+
+::: {.notes}
+This is the authors' most distinctive economic argument, and it comes straight out of the consumption term in the identity. When investment raises employment, the new wage earners spend most of their income on food. If agricultural supply does not keep pace, food prices rise. Then one of two bad things happens. Either nominal wages rise to keep pace, which squeezes profits and so the investment that started the process; or real wages fall, which produces labor turnover, low productivity, and eventually political unrest. Either way the investment push stalls. That is Kalecki's condition. Two implications follow, and both are in chapter 4. First, agricultural productivity is part of industrial policy, not an alternative to it, because cheap food is what keeps industrial wages affordable. Second, the common view that higher food prices help rural Africa is wrong for the many rural households who buy more food than they sell. This argument is also the bridge to chapters 8 and 9, which we read for today.
+:::
+
+## Constraint 3: export growth sets a ceiling on sustainable growth (Thirlwall's Law)
+
+::: {style="display:flex; flex-direction:row; gap:2rem; align-items:center;"}
+
+::: {style="flex:0 0 40%; font-size:1.05em;"}
+
+$$g_{BP} \;=\; \frac{x}{\pi}$$
+
+- $g_{BP}$: growth rate consistent with balance-of-payments equilibrium
+- $x$: growth rate of exports
+- $\pi$: income elasticity of demand for imports
+
+If $\pi = 1.5$, each 1% of GDP growth raises imports by 1.5%.
+
+:::
+
+::: {style="flex:1;"}
+
+```{r}
+#| label: thirlwall
+#| fig-width: 8.5
+#| fig-height: 5.6
+#| fig-alt: "Bar chart of the maximum sustainable growth rate under Thirlwall's Law with an import elasticity of 1.5. Exports growing 3 percent allow growth of 2 percent; exports growing 6 percent allow 4 percent; exports growing 9 percent allow 6 percent."
+
+tw <- data.frame(x = c(3, 6, 9))
+tw$g <- tw$x / 1.5
+tw$lab <- paste0("Exports grow ", tw$x, "%")
+tw$lab <- factor(tw$lab, levels = tw$lab)
+
+ggplot(tw, aes(lab, g)) +
+  geom_col(fill = c(iu_light_gray, iu_gray, iu_crimson), width = 0.6) +
+  geom_text(aes(label = paste0(g, "%")), vjust = -0.4, size = 8, fontface = "bold",
+            color = iu_dark_text) +
+  scale_y_continuous(limits = c(0, 7), labels = function(x) paste0(x, "%")) +
+  labs(title = "Sustainable growth rises with export growth",
+       subtitle = "Import elasticity π = 1.5 (illustrative)",
+       x = NULL, y = "Max. sustainable GDP growth") +
+  theme_dev(base_size = 18) +
+  theme(panel.grid.major.x = element_blank())
+```
+
+:::
+
+:::
+
+::: {.notes}
+The third constraint is the external one, and Thirlwall's Law is how the authors formalize it on page 104. Growing economies import more, both consumer goods and, above all, the machinery and inputs that investment requires. The income elasticity of imports, pi, measures how fast. If pi is 1.5, every 1 percent of GDP growth raises imports by 1.5 percent. Over the long run, a country cannot let imports outgrow exports indefinitely, because the deficit has to be financed and lenders eventually stop. So the growth rate that keeps the balance of payments in equilibrium is export growth divided by the import elasticity. In the illustration, exports growing at 3 percent allow 2 percent GDP growth; exports growing at 9 percent allow 6 percent. A country can exceed that rate for a while by borrowing, which is the current-account deficit from the identity, but not permanently. This is the formal reason exports are at the center of chapter 5. It also gives the authors' two policy levers: raise x, export growth, or lower pi by producing more of the imported inputs at home, which is the linkage argument in chapter 6.
+:::
+
+# Why Manufacturing, and Why Intervene {background-color="#990000"}
+
+## Day 8: the case for intervention starts from the trade model's assumptions
+
+<table class="plan-table" style="font-size:31px;">
+<thead><tr><th>Assumption</th><th>What the free-trade case assumes</th><th>What Cramer et al. say instead</th></tr></thead>
+<tbody>
+<tr><td class="sec">Market clearing</td><td>Factors are fully employed; a tariff can only destroy value</td><td>Investment is held back by low demand and uncertainty; resources sit idle (ch. 4)</td></tr>
+<tr><td class="sec">Constant or decreasing returns</td><td>Competitive markets; no sector is special</td><td>Manufacturing has increasing returns; investment in it raises productivity across the economy (Kaldor, ch. 4)</td></tr>
+<tr><td class="sec">Neutral terms of trade</td><td>It does not matter what a country specializes in</td><td>It matters which activities earn foreign exchange, but commodity pessimism is overstated (ch. 5)</td></tr>
+</tbody>
+</table>
+
+::: {.callout-tip appearance="minimal" icon=false}
+In ch. 3 the authors argue that "absolute advantage dominates" once these assumptions fail (p. 62).
+:::
+
+::: {.notes}
+This is the table from Day 8, with a third column added. On Day 8 we used it to explain the state-centered case for intervention in general terms. Cramer et al. relax the same three assumptions, but with their own twist on each. Market clearing becomes the Keynesian claim from chapter 4: resources are underused because demand is low and investors are uncertain, so a state-led investment push does not crowd anything out. Constant returns becomes Kaldor: manufacturing has increasing returns, which is the next slide. Terms of trade is where they part company with the structuralists. They agree that what a country exports matters, but they reject the Prebisch–Singer pessimism that told poor countries to avoid commodity exports. Their criterion is foreign exchange, wherever it comes from.
+:::
+
+## Kaldor's growth laws make manufacturing the source of productivity growth
+
+::: {style="display:flex; flex-direction:column; justify-content:space-evenly; min-height:560px; font-size:1.05em;"}
+
+**1 · Manufacturing output growth drives GDP growth.** The authors call this causal, not just an association (p. 100).
+
+**2 · Manufacturing output growth raises manufacturing productivity (Verdoorn's law).** More output means more specialization, learning by doing, and new embodied technology (p. 101).
+
+**3 · Manufacturing growth raises productivity in the rest of the economy,** by drawing labor out of low-productivity work and supplying cheaper inputs such as pumps and fertilizer (p. 102).
+
+:::
+
+::: {.callout-important appearance="minimal" icon=false}
+In growth-accounting terms, Verdoorn's law makes productivity growth ($g_A$) a result of output growth, not an independent cause of it. That is why the authors care which activities receive investment.
+:::
+
+::: {.notes}
+Here is where the TFP discussion from the first section pays off. In the production function, A is something that happens to the economy: technology arrives, and output rises. Kaldor turns that around. His second law, Verdoorn's law, says productivity growth in manufacturing is caused by output growth in manufacturing, through scale, specialization, and learning. If that is right, TFP is not manna from heaven; it is produced by investment and output in particular sectors. Growth accounting cannot see this, because it treats the economy as one sector and treats A as independent of K. This is the analytical reason Cramer et al. say sectors, or as they prefer, activities, matter, and it is their answer to the diminishing-returns picture. In manufacturing, more capital and more output raise productivity, so the curve keeps shifting up.
+:::
+
+## The learning curve is Verdoorn's law at the level of a single firm {.bigfig}
+
+```{r}
+#| label: learning
+#| fig-width: 13
+#| fig-height: 5.6
+#| fig-alt: "A steeply declining curve: person-hours to assemble an Airbus fuselage fall from 340,000 on the first unit to 85,000 by the 75th unit and 43,000 thereafter."
+
+lc <- data.frame(
+  unit = c(1, 75, 200),
+  hours = c(340, 85, 43),
+  lab = c("1st aircraft\n340,000 hrs", "75th aircraft\n85,000 hrs", "Mature\n43,000 hrs")
+)
+
+ggplot(lc, aes(x = unit, y = hours)) +
+  geom_line(color = iu_crimson, linewidth = 1.6) +
+  geom_point(color = iu_crimson, size = 4.5) +
+  geom_text(aes(label = lab), vjust = -0.6, hjust = c(0, 0.4, 1),
+            size = 6, fontface = "bold", color = iu_dark_text, lineheight = 0.9) +
+  scale_y_continuous(limits = c(0, 420), labels = function(x) paste0(x, "k")) +
+  scale_x_continuous(limits = c(-10, 230)) +
+  labs(title = "Cost falls with cumulative experience",
+       subtitle = "Person-hours to assemble an Airbus fuselage",
+       x = "Cumulative aircraft produced", y = NULL,
+       caption = "Figures from McIntyre (1992), reported in Oatley, Ch. 5. Reused from INTL 522, Day 8.") +
+  theme_dev(base_size = 20) +
+  theme(panel.grid.major.x = element_blank())
+```
+
+::: {.notes}
+This is the Airbus figure from Day 8. On Day 8 it justified infant-industry protection. Today I want you to see it as Verdoorn's law at the level of a single firm. Productivity, here the hours needed per fuselage, rises because cumulative output rises. Sum that across firms and sectors and you get Kaldor's second law. It also explains why the authors want investment concentrated in activities with this kind of learning, and why they say the state has to carry firms through the high-cost early phase. The connection to the identity: those early phases require investment, and much of the equipment is imported, which brings us back to foreign exchange.
+:::
+
+## "Getting prices wrong": the authors' policy instruments are deliberate price distortions
+
+<table class="plan-table" style="font-size:29px;">
+<thead><tr><th>Price</th><th>Orthodox advice: get it right</th><th>Cramer et al.: set it deliberately</th><th>Constraint relaxed</th></tr></thead>
+<tbody>
+<tr><td class="sec">Exchange rate</td><td>Let the market set it; avoid misalignment</td><td>Keep it competitive (undervalued) to raise the profitability of tradeables (pp. 123–128)</td><td>Foreign exchange</td></tr>
+<tr><td class="sec">Interest rate</td><td>Positive real rates allocate saving efficiently</td><td>Directed credit, negative real rates for priority investment (p. 89)</td><td>Finance</td></tr>
+<tr><td class="sec">Food prices</td><td>Avoid subsidies and price controls</td><td>Stabilize prices of staples; manage food imports and stocks (pp. 97–98)</td><td>Wage goods</td></tr>
+<tr><td class="sec">Infant-industry support</td><td>Distorts comparative advantage</td><td>Support conditional on export and productivity targets (reciprocal control)</td><td>Discipline</td></tr>
+</tbody>
+</table>
+
+[The phrase "getting prices wrong" is Alice Amsden's (1989), on Korea; see Cramer et al. pp. 89, 126, 141.]{.cite}
+
+::: {.notes}
+In IPE we covered "getting prices right": prices are signals, and when governments override them, resources go to the wrong places. Alice Amsden's study of Korea argued that late industrializers succeeded by getting prices wrong on purpose, and Cramer et al. adopt the phrase. This table connects each deliberate distortion to the constraint it is meant to relax. An undervalued exchange rate raises the profitability of exporting, which relaxes the foreign-exchange constraint. Directed credit at negative real interest rates finances investment before saving catches up. Food price stabilization protects the wage-goods condition. And infant-industry support, made conditional on performance, is the discipline mechanism. The last column is the reason for showing it this way: each instrument maps onto one row of the constraint table. Note what the orthodox column warns about, though, because it is the honest objection. Each of these distortions creates rents, and rents attract lobbying. That is why reciprocal control carries so much weight in the authors' argument.
+:::
+
+## A devaluation helps exports but tightens the wage-goods constraint
+
+::: {style="display:flex; flex-direction:row; gap:2rem; margin-top:0.8em; font-size:1.12em;"}
+
+::: {style="flex:1; border-top:6px solid #1B5E3F; padding:0.8rem 1rem; background:#eef4f0;"}
+**What a devaluation does for exports**
+
+- Raises local-currency earnings from exports
+- Signals profitability in tradeables; works like a subsidy or infant-industry protection (p. 126)
+- 92 episodes of manufacturing export growth were preceded by devaluations (p. 126)
+:::
+
+::: {style="flex:1; border-top:6px solid #990000; padding:0.8rem 1rem; background:#f8e0e0;"}
+**What it costs**
+
+- Raises the price of imported food, fuel, and inputs
+- Cuts real wages unless nominal wages rise
+- Raises the burden of foreign-currency debt
+- Needs a political "deal" with workers (p. 127)
+:::
+
+:::
+
+::: {.callout-important appearance="minimal" icon=false}
+Ethiopia floated the birr in July 2024; it fell from about 56 to over 150 per U.S. dollar by November 2025. The authors had warned that a real devaluation above 30% would have "dramatic and unforeseeable consequences" (p. 128).
+:::
+
+[Source: Eastleigh Voice, Nov. 27, 2025, reporting official National Bank of Ethiopia rates.]{.cite}
+
+::: {.notes}
+This slide shows how the constraints interact, which is the hardest thing for students to see in the book. The authors want an undervalued exchange rate to relax the foreign-exchange constraint. But a devaluation raises the domestic price of everything imported, including food and fuel, which tightens the wage-goods constraint from chapter 4. That is why the authors say on page 127 that devaluation needs very careful political management: a deal in which workers accept lower real wages for a time in return for faster growth, combined with food price ceilings. The Ethiopian update makes this concrete. In July 2024, under an IMF program, Ethiopia floated the birr, and by late 2025 the official rate had moved from about 56 to over 150 per dollar. That is far beyond the 30 percent devaluation the authors called dangerous in 2020. Whether it produced the consequences they feared, through food prices and real wages, is an empirical question students can investigate.
+:::
+
+# The Argument in Full {background-color="#990000"}
+
+## Part II of Cramer et al. as a single causal chain
+
+::: {style="display:flex; flex-direction:row; align-items:stretch; gap:0.5rem; margin-top:1em; font-size:0.92em; text-align:center;"}
+
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Ch. 4**<br>Raise investment; investment generates saving; target activities with increasing returns
+:::
+::: {style="align-self:center; font-size:1.6em; color:#990000;"}
+→
+:::
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Ch. 4**<br>Keep food cheap so wages and profits can both hold
+:::
+::: {style="align-self:center; font-size:1.6em; color:#990000;"}
+→
+:::
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Chs. 4–5**<br>Grow exports fast enough to pay for the imports investment needs
+:::
+::: {style="align-self:center; font-size:1.6em; color:#990000;"}
+→
+:::
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Ch. 5**<br>Use the exchange rate and trade rules to make exporting profitable
+:::
+::: {style="align-self:center; font-size:1.6em; color:#990000;"}
+→
+:::
+::: {style="flex:1; border:2px solid #990000; border-radius:8px; padding:0.6rem; background:#f8e0e0;"}
+**Ch. 6**<br>Concentrate investment where it creates pressures and linkages
+:::
+
+:::
+
+::: {style="margin-top:1.8em; font-size:1.15em;"}
+- **The economics:** the national income identity, Kalecki's wage-goods condition, Thirlwall's Law, Kaldor's growth laws
+- **Chs. 7–9 :** whether the poor gain, through wage employment and agricultural productivity
+- **Ch. 10:** the six policy objectives that follow from their causal story.
+:::
+
+::: {.notes}
+Here is the whole of Part II as one argument, left to right. Chapter 4 makes investment the engine and says investment produces its own saving, as long as it goes into activities with increasing returns. Investment raises demand for food, so food has to stay cheap. Investment requires imports, so exports have to grow at the rate Thirlwall's Law sets. Exports have to be profitable, which is the exchange-rate and trade-policy argument in chapter 5. And because resources are scarce, chapter 6 argues for concentrating them where they will create the pressures and linkages that induce further investment. The economics underneath is four pieces: the identity, Kalecki, Thirlwall, and Kaldor. Today's chapters, 7 to 9, ask whether the poor actually gain from this strategy, through wage jobs and through agricultural productivity. That is the question the economics in Part II cannot answer on its own.
+:::
+
+## Where standard macroeconomics and Cramer et al. agree and disagree
+
+<table class="plan-table" style="font-size:32px;">
+<thead><tr><th>Topic</th><th>Common ground</th><th>Where Cramer et al. depart</th></tr></thead>
+<tbody>
+<tr><td class="sec">National income identity</td><td>S − I = X − M holds by definition</td><td>Investment moves first; saving adjusts</td></tr>
+<tr><td class="sec">Productivity</td><td>Long-run growth requires productivity growth</td><td>TFP accounting is uninformative; productivity growth comes from investment in particular activities</td></tr>
+<tr><td class="sec">Trade</td><td>Exports pay for imports</td><td>Absolute, not comparative, advantage drives trade; the state should push exports</td></tr>
+<tr><td class="sec">Prices</td><td>Prices shape where investment goes</td><td>The state should set some prices deliberately ("getting prices wrong")</td></tr>
+<tr><td class="sec">Finance</td><td>Investment must be financed</td><td>Financial liberalization does not raise growth; development banks and directed credit do</td></tr>
+</tbody>
+</table>
+
+::: {.notes}
+I'll end the framing here, with the map of agreement and disagreement, and hand it over to you. The left column is what Cramer et al. share with any macroeconomics textbook: the identity, the importance of productivity, the fact that exports pay for imports, that prices matter, and that investment needs finance. The right column is where they part ways, and almost every departure comes from the same two commitments: that investment and demand drive growth, and that the state can and should shape where investment goes. When you evaluate the book, the question is whether the evidence in each chapter supports the right column, and that is your discussion to run.
+:::
+
